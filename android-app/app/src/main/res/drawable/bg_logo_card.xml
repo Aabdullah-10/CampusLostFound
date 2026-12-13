@@ -1,0 +1,9 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+            android:type="linear"
+            android:startColor="@color/navy_light"
+            android:endColor="@color/navy_dark"
+            android:angle="135"/>
+    <corners android:radius="@dimen/splash_logo_card_corner_radius"/>
+</shape>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FBF8FF</color>
+    <color name="navy_dark">#0A1F6E</color>
+    <color name="navy_light">#1B3A8C</color>
+    <color name="teal_badge">#0B6A9A</color>
+    <color name="chip_bg">#F1EEF9</color>
+    <color name="verified_blue">#1769A8</color>
+    <color name="text_title">#14161F</color>
+    <color name="text_subtitle">#1A2A6C</color>
+    <color name="text_body">#4A4F5C</color>
+    <color name="text_secondary">#3F4553</color>
+    <color name="text_footer">#7A7F8C</color>
+    <color name="lock_gray">#6B7280</color>
+    <color name="version_gray">#C4C6CE</color>
+    <color name="green_dot">#34C759</color>
+    <color name="progress_track">#E6E3F0</color>
+    <color name="white">#FFFFFF</color>
+</resources>

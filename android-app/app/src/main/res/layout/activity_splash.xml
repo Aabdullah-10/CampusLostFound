@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:layoutDirection="rtl"
+        tools:context=".ui.splash.SplashActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline_content_top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.33"/>
+
+    <!-- (a) CHIP -->
+    <LinearLayout
+            android:id="@+id/chipBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/splash_chip_height"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_chip"
+            android:paddingHorizontal="@dimen/splash_chip_padding_horizontal"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="@dimen/splash_chip_top_margin"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+                android:layout_width="@dimen/splash_chip_icon_size"
+                android:layout_height="@dimen/splash_chip_icon_size"
+                android:src="@drawable/ic_verified"
+                android:tint="@color/verified_blue"
+                android:scaleType="centerInside"/>
+
+        <View
+                android:layout_width="@dimen/splash_chip_gap"
+                android:layout_height="0dp"/>
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/splash_chip"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_secondary"
+                android:maxLines="1"
+                style="@style/TextAppearance.App.Bold"/>
+    </LinearLayout>
+
+    <!-- (b) CONTENT GROUP -->
+    <LinearLayout
+            android:id="@+id/contentGroup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/splash_content_side_padding"
+            app:layout_constraintTop_toBottomOf="@id/guideline_content_top"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- (b1) LOGO FRAME -->
+        <FrameLayout
+                android:id="@+id/logoFrame"
+                android:layout_width="@dimen/splash_logo_frame_width"
+                android:layout_height="@dimen/splash_logo_frame_height"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:layout_gravity="center_horizontal">
+
+            <!-- LOGO CARD -->
+            <FrameLayout
+                    android:id="@+id/logoCard"
+                    android:layout_width="@dimen/splash_logo_card_size"
+                    android:layout_height="@dimen/splash_logo_card_size"
+                    android:background="@drawable/bg_logo_card"
+                    android:elevation="@dimen/splash_logo_card_elevation"
+                    android:outlineAmbientShadowColor="#661B3A8C"
+                    android:outlineSpotShadowColor="#661B3A8C"
+                    android:layout_gravity="top|center_horizontal">
+
+                <ImageView
+                        android:id="@+id/ivSchool"
+                        android:layout_width="@dimen/splash_school_icon_size"
+                        android:layout_height="@dimen/splash_school_icon_size"
+                        android:src="@drawable/ic_school"
+                        android:tint="@color/white"
+                        android:layout_gravity="center"/>
+
+                <!-- SEARCH BADGE -->
+                <FrameLayout
+                        android:id="@+id/searchBadge"
+                        android:layout_width="@dimen/splash_search_badge_size"
+                        android:layout_height="@dimen/splash_search_badge_size"
+                        android:background="@drawable/bg_teal_circle"
+                        android:layout_gravity="left|top"
+                        android:layout_marginLeft="@dimen/splash_search_badge_margin_left"
+                        android:layout_marginTop="@dimen/splash_search_badge_margin_top">
+
+                    <ImageView
+                            android:layout_width="@dimen/splash_zoom_icon_size"
+                            android:layout_height="@dimen/splash_zoom_icon_size"
+                            android:src="@drawable/ic_zoom_in"
+                            android:tint="@color/white"
+                            android:layout_gravity="center"/>
+                </FrameLayout>
+            </FrameLayout>
+
+            <!-- SAFE PILL -->
+            <LinearLayout
+                    android:id="@+id/safePill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/splash_safe_pill_height"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="@dimen/splash_safe_pill_padding_horizontal"
+                    android:background="@drawable/bg_pill_white"
+                    android:elevation="@dimen/splash_safe_pill_elevation"
+                    android:layout_gravity="bottom|center_horizontal">
+
+                <View
+                        android:layout_width="@dimen/splash_safe_pill_dot_size"
+                        android:layout_height="@dimen/splash_safe_pill_dot_size"
+                        android:background="@drawable/dot_green"/>
+
+                <View
+                        android:layout_width="@dimen/splash_safe_pill_gap"
+                        android:layout_height="0dp"/>
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/splash_safe_campus"
+                        android:textSize="10sp"
+                        android:textColor="@color/text_subtitle"
+                        android:fontFamily="sans-serif-medium"
+                        style="@style/TextAppearance.App.Medium"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- (b2) TITLE -->
+        <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/splash_title"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_title"
+                android:layout_marginTop="@dimen/splash_title_margin_top"
+                android:layout_gravity="center_horizontal"
+                style="@style/TextAppearance.App.Bold"/>
+
+        <!-- (b3) SUBTITLE -->
+        <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/splash_subtitle"
+                android:textSize="14sp"
+                android:textColor="@color/text_subtitle"
+                android:layout_marginTop="@dimen/splash_subtitle_margin_top"
+                android:layout_gravity="center_horizontal"/>
+
+        <!-- (b4) DESCRIPTION -->
+        <TextView
+                android:id="@+id/tvDescription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/splash_description"
+                android:textSize="12sp"
+                android:textColor="@color/text_body"
+                android:lineHeight="@dimen/splash_description_line_height"
+                android:layout_marginTop="@dimen/splash_description_margin_top"
+                android:layout_gravity="center_horizontal"/>
+    </LinearLayout>
+
+    <!-- (c) BOTTOM GROUP -->
+    <LinearLayout
+            android:id="@+id/bottomGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="@dimen/splash_bottom_margin">
+
+        <!-- (c1) PROGRESS BAR -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progressBar"
+                android:layout_width="@dimen/splash_progress_width"
+                android:layout_height="@dimen/splash_progress_height"
+                app:trackThickness="@dimen/splash_progress_track_thickness"
+                app:trackCornerRadius="@dimen/splash_progress_corner_radius"
+                app:indicatorColor="@color/navy_dark"
+                app:trackColor="@color/progress_track"
+                app:trackStopIndicatorSize="0dp"
+                app:indicatorTrackGapSize="0dp"
+                android:layout_gravity="center_horizontal"/>
+
+        <!-- (c2) WELCOME ROW -->
+        <LinearLayout
+                android:id="@+id/welcomeRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/splash_welcome_margin_top"
+                android:layout_gravity="center_horizontal">
+
+            <!-- DOTS container -->
+            <LinearLayout
+                    android:id="@+id/dotsContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layoutDirection="ltr">
+
+                <View
+                        android:id="@+id/dot1"
+                        android:layout_width="@dimen/splash_dot_size"
+                        android:layout_height="@dimen/splash_dot_size"
+                        android:background="@drawable/dot_navy"/>
+
+                <View
+                        android:id="@+id/dot2"
+                        android:layout_width="@dimen/splash_dot_size"
+                        android:layout_height="@dimen/splash_dot_size"
+                        android:background="@drawable/dot_navy"
+                        android:layout_marginStart="@dimen/splash_dot_gap"/>
+
+                <View
+                        android:id="@+id/dot3"
+                        android:layout_width="@dimen/splash_dot_size"
+                        android:layout_height="@dimen/splash_dot_size"
+                        android:background="@drawable/dot_navy"
+                        android:layout_marginStart="@dimen/splash_dot_gap"/>
+            </LinearLayout>
+
+            <View
+                    android:layout_width="@dimen/splash_welcome_row_gap"
+                    android:layout_height="0dp"/>
+
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/splash_welcome"
+                    android:textSize="11sp"
+                    android:textColor="@color/text_secondary"
+                    android:fontFamily="sans-serif-medium"
+                    style="@style/TextAppearance.App.Medium"/>
+        </LinearLayout>
+
+        <!-- (c3) FOOTER LINE -->
+        <LinearLayout
+                android:id="@+id/footerRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/splash_footer_margin_top"
+                android:layout_gravity="center_horizontal">
+
+            <ImageView
+                    android:layout_width="@dimen/splash_lock_icon_size"
+                    android:layout_height="@dimen/splash_lock_icon_size"
+                    android:src="@drawable/ic_lock"
+                    android:tint="@color/lock_gray"
+                    android:scaleType="centerInside"/>
+
+            <View
+                    android:layout_width="@dimen/splash_footer_gap"
+                    android:layout_height="0dp"/>
+
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/splash_footer"
+                    android:textSize="11sp"
+                    android:textColor="@color/text_footer"
+                    android:maxLines="1"/>
+        </LinearLayout>
+
+        <!-- (c4) VERSION -->
+        <TextView
+                android:id="@+id/tvVersion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="11sp"
+                android:textColor="@color/version_gray"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="@dimen/splash_version_margin_top"
+                android:layout_gravity="center_horizontal"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

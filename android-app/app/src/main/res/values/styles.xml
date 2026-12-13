@@ -1,0 +1,13 @@
+<resources>
+    <style name="TextAppearance.App" parent="android:TextAppearance">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.App.Bold">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.App.Medium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>
