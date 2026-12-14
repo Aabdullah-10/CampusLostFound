@@ -40,3 +40,10 @@ adb -s RKGL4011X9L shell am start -n com.campuslostfound.app/.ui.splash.SplashAc
 The Android device reaches the host machine at http://10.0.2.2:8080.
 
 Screenshots are captured with `adb shell screencap -p /sdcard/sN.png` followed by `adb pull /sdcard/sN.png` and kept in `docs/`.
+
+## Known TODOs
+
+- android-app/app/src/main/java/com/campuslostfound/app/ui/auth/LoginActivity.kt: temporary placeholder button — login screen not implemented (`// TODO: implement login screen`)
+- android-app/app/src/main/java/com/campuslostfound/app/ui/home/HomeActivity.kt: temporary placeholder button — home screen not implemented (`// TODO: implement home screen`)
+- android-app/app/src/main/java/com/campuslostfound/app/ui/onboarding/OnboardingActivity.kt: temporary placeholder button — onboarding screen not implemented (`// TODO: implement onboarding screen`)
+- android-app/app/src/main/res/xml/data_extraction_rules.xml: backup include/exclude rules not configured (`<!-- TODO: Use <include> and <exclude> to control what is backed up. -->`)
