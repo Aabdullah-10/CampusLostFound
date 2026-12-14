@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">مفقودات المعهد</string>
-    <string name="splash_chip">المنظومة الجامعية المعتمدة</string>
     <string name="splash_safe_campus">حرم آمن</string>
     <string name="splash_title">مفقودات المعهد</string>
     <string name="splash_subtitle">معهد مصر العالي للتجارة والحاسبات</string>
-    <string name="splash_description">المنصة الرسمية الموحدة لحفظ وتتبع الأمانات والمقتنيات المفقودة داخل الحرم الجامعي</string>
+    <string name="splash_description">المنصة الموحدة لحفظ وتتبع الأمانات والمقتنيات المفقودة داخل الحرم الجامعي</string>
     <string name="splash_welcome">مرحباً بك في الحرم الجامعي</string>
-    <string name="splash_footer">نظام موثق بالتنسيق مع رعاية الشباب وشؤون الطلاب</string>
     <string name="splash_version_format">الإصدار %1$s</string>
     <string name="onboarding_placeholder">شاشة التعريف بالتطبيق</string>
     <string name="login_placeholder">شاشة تسجيل الدخول</string>

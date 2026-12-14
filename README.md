@@ -30,11 +30,13 @@ cd backend
 .\gradlew.bat run
 ```
 
-Android emulator (installs + launches the splash activity):
+Android device (installs + launches the splash activity):
 ```
 cd android-app
-adb install -r app\build\outputs\apk\debug\app-debug.apk
-adb shell am start -n com.campuslostfound.app/.ui.splash.SplashActivity
+.\gradlew.bat installDebug
+adb -s RKGL4011X9L shell am start -n com.campuslostfound.app/.ui.splash.SplashActivity
 ```
 
-The Android emulator reaches the host machine at http://10.0.2.2:8080.
+The Android device reaches the host machine at http://10.0.2.2:8080.
+
+Screenshots are captured with `adb shell screencap -p /sdcard/sN.png` followed by `adb pull /sdcard/sN.png` and kept in `docs/`.

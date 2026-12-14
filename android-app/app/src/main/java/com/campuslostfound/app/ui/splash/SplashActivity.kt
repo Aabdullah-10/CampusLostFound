@@ -14,6 +14,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsCompat.Type.systemBars
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -32,9 +33,10 @@ class SplashActivity : AppCompatActivity() {
     private lateinit var viewModel: SplashViewModel
     private var hasNavigated = false
     private val dotAnimators = mutableListOf<Animator>()
+    private var progressAnimator: Animator? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        SplashScreenHelper.installSplashScreen(this)
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -50,11 +52,42 @@ class SplashActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         applySystemBarInsets()
 
-        val progressAnimator = ObjectAnimator.ofFloat(binding.progressBar, "progress", 0f, 100f)
-        progressAnimator.duration = 2500
-        progressAnimator.interpolator = LinearInterpolator()
-        progressAnimator.start()
+        if (viewModel.animationFinished.value) {
+            binding.progressBar.progress = 100
+        } else {
+            startProgressAnimation()
+        }
 
+        startDotsAnimation()
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.navigateTo.collect { destination ->
+                    if (destination != null && !hasNavigated && viewModel.tryNavigate(destination)) {
+                        hasNavigated = true
+                        navigateTo(destination)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun startProgressAnimation() {
+        progressAnimator = ObjectAnimator.ofInt(binding.progressBar, "progress", 0, 100)
+        progressAnimator!!.duration = 3000
+        progressAnimator!!.interpolator = LinearInterpolator()
+        progressAnimator!!.addListener(object : Animator.AnimatorListener {
+            override fun onAnimationStart(animation: Animator) {}
+            override fun onAnimationEnd(animation: Animator) {
+                viewModel.onProgressAnimationFinished()
+            }
+            override fun onAnimationCancel(animation: Animator) {}
+            override fun onAnimationRepeat(animation: Animator) {}
+        })
+        progressAnimator!!.start()
+    }
+
+    private fun startDotsAnimation() {
         val dots = arrayOf(binding.dot1, binding.dot2, binding.dot3)
         for ((index, dot) in dots.withIndex()) {
             val animator = ObjectAnimator.ofFloat(dot, View.ALPHA, 0.3f, 1f)
@@ -66,25 +99,11 @@ class SplashActivity : AppCompatActivity() {
             animator.start()
             dotAnimators.add(animator)
         }
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.destination.collect { destination ->
-                    if (destination != null && !hasNavigated) {
-                        hasNavigated = true
-                        navigateTo(destination)
-                    }
-                }
-            }
-        }
     }
 
     private fun applySystemBarInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val chipParams = binding.chipBadge.layoutParams as ViewGroup.MarginLayoutParams
-            chipParams.topMargin = dpToPx(16f) + systemBars.top
-            binding.chipBadge.layoutParams = chipParams
             val bottomParams = binding.bottomGroup.layoutParams as ViewGroup.MarginLayoutParams
             bottomParams.bottomMargin = dpToPx(40f) + systemBars.bottom
             binding.bottomGroup.layoutParams = bottomParams
@@ -109,6 +128,8 @@ class SplashActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        progressAnimator?.cancel()
+        progressAnimator = null
         dotAnimators.forEach { it.cancel() }
         dotAnimators.clear()
     }

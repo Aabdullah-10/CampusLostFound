@@ -13,6 +13,7 @@
     <color name="text_footer">#7A7F8C</color>
     <color name="lock_gray">#6B7280</color>
     <color name="version_gray">#C4C6CE</color>
+    <color name="version_light">#B4B7C2</color>
     <color name="green_dot">#34C759</color>
     <color name="progress_track">#E6E3F0</color>
     <color name="white">#FFFFFF</color>

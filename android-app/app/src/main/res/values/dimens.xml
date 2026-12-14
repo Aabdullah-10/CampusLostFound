@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Splash screen layout dimensions -->
-    <dimen name="splash_chip_height">26dp</dimen>
-    <dimen name="splash_chip_padding_horizontal">12dp</dimen>
-    <dimen name="splash_chip_corner_radius">13dp</dimen>
-    <dimen name="splash_chip_top_margin">16dp</dimen>
-    <dimen name="splash_chip_icon_size">16dp</dimen>
-    <dimen name="splash_chip_gap">6dp</dimen>
     <dimen name="splash_content_side_padding">40dp</dimen>
     <dimen name="splash_content_guideline_percent">0.33</dimen>
     <dimen name="splash_logo_frame_width">88dp</dimen>
@@ -38,9 +32,7 @@
     <dimen name="splash_dot_size">6dp</dimen>
     <dimen name="splash_dot_gap">5dp</dimen>
     <dimen name="splash_welcome_row_gap">10dp</dimen>
-    <dimen name="splash_footer_margin_top">24dp</dimen>
     <dimen name="splash_lock_icon_size">14dp</dimen>
-    <dimen name="splash_footer_gap">6dp</dimen>
     <dimen name="splash_version_margin_top">4dp</dimen>
     <!-- Generic spacing -->
     <dimen name="spacing_4dp">4dp</dimen>
