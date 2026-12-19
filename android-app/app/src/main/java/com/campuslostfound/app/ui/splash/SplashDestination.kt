@@ -1,7 +1,6 @@
-package com.campuslostfound.app.ui.splash
+﻿package com.campuslostfound.app.ui.splash
 
 sealed interface SplashDestination {
-    object Onboarding : SplashDestination
-    object Login : SplashDestination
-    object Home : SplashDestination
+    data object SignUp : SplashDestination
+    data object Home : SplashDestination
 }

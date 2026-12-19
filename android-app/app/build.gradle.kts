@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -12,6 +13,9 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0.0"
+
+        val apiBaseUrl = (project.findProperty("API_BASE_URL") as String?) ?: "http://192.168.1.10:8081"
+        buildConfigField("String", "API_BASE_URL", "\"" + apiBaseUrl + "\"")
     }
 
     buildTypes {
@@ -46,6 +50,12 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.material)
+    implementation(libs.androidx.swiperefreshlayout)
+    implementation(libs.coil)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

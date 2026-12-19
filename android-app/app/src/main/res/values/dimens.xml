@@ -35,6 +35,7 @@
     <dimen name="splash_lock_icon_size">14dp</dimen>
     <dimen name="splash_version_margin_top">4dp</dimen>
     <!-- Generic spacing -->
+    <dimen name="spacing_2dp">2dp</dimen>
     <dimen name="spacing_4dp">4dp</dimen>
     <dimen name="spacing_6dp">6dp</dimen>
     <dimen name="spacing_8dp">8dp</dimen>
@@ -43,6 +44,38 @@
     <dimen name="spacing_14dp">14dp</dimen>
     <dimen name="spacing_16dp">16dp</dimen>
     <dimen name="spacing_18dp">18dp</dimen>
+    <dimen name="spacing_20dp">20dp</dimen>
     <dimen name="spacing_24dp">24dp</dimen>
+    <dimen name="spacing_32dp">32dp</dimen>
+    <dimen name="spacing_36dp">36dp</dimen>
     <dimen name="spacing_40dp">40dp</dimen>
+    <dimen name="spacing_48dp">48dp</dimen>
+
+    <dimen name="screen_horizontal_padding">16dp</dimen>
+    <dimen name="field_radius">12dp</dimen>
+    <dimen name="field_height">52dp</dimen>
+    <dimen name="field_padding_h">14dp</dimen>
+    <dimen name="field_stroke">1dp</dimen>
+    <dimen name="label_text_size">14sp</dimen>
+    <dimen name="field_text_size">15sp</dimen>
+    <dimen name="hint_text_size">14sp</dimen>
+    <dimen name="helper_text_size">12sp</dimen>
+    <dimen name="section_gap">16dp</dimen>
+    <dimen name="label_field_gap">8dp</dimen>
+    <dimen name="header_radius">16dp</dimen>
+    <dimen name="header_icon_badge">36dp</dimen>
+    <dimen name="header_icon_radius">10dp</dimen>
+    <dimen name="image_picker_height">150dp</dimen>
+    <dimen name="image_picker_radius">12dp</dimen>
+    <dimen name="image_picker_stroke">1.5dp</dimen>
+    <dimen name="camera_circle">48dp</dimen>
+    <dimen name="icon_20">20dp</dimen>
+    <dimen name="icon_24">24dp</dimen>
+    <dimen name="option_card_radius">12dp</dimen>
+    <dimen name="chip_height">36dp</dimen>
+    <dimen name="chip_radius">18dp</dimen>
+    <dimen name="chip_text_size">13sp</dimen>
+    <dimen name="publish_btn_height">52dp</dimen>
+    <dimen name="draft_btn_height">48dp</dimen>
+    <dimen name="btn_radius">12dp</dimen>
 </resources>

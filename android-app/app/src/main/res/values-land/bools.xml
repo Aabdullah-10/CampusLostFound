@@ -1,0 +1,3 @@
+<resources>
+    <bool name="details_bar_horizontal">true</bool>
+</resources>

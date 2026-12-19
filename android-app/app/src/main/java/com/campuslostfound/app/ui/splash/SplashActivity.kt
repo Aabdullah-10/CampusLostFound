@@ -1,4 +1,4 @@
-package com.campuslostfound.app.ui.splash
+﻿package com.campuslostfound.app.ui.splash
 
 import android.animation.Animator
 import android.animation.ObjectAnimator
@@ -13,7 +13,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsCompat.Type.systemBars
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
@@ -22,10 +21,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.campuslostfound.app.R
 import com.campuslostfound.app.databinding.ActivitySplashBinding
 import com.campuslostfound.app.repository.SessionRepository
-import com.campuslostfound.app.ui.onboarding.OnboardingActivity
-import com.campuslostfound.app.ui.auth.LoginActivity
 import com.campuslostfound.app.ui.home.HomeActivity
-import kotlinx.coroutines.flow.collect
+import com.campuslostfound.app.ui.signup.SignUpActivity
 import kotlinx.coroutines.launch
 
 class SplashActivity : AppCompatActivity() {
@@ -41,13 +38,8 @@ class SplashActivity : AppCompatActivity() {
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val factory = object : ViewModelProvider.Factory {
-            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
-                @Suppress("UNCHECKED_CAST")
-                return SplashViewModel(SessionRepository(applicationContext)) as T
-            }
-        }
-        viewModel = ViewModelProvider(this, factory).get(SplashViewModel::class.java)
+        val sessionRepository = SessionRepository(applicationContext)
+        viewModel = ViewModelProvider(this, SplashViewModel.Factory(sessionRepository))[SplashViewModel::class.java]
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         applySystemBarInsets()
@@ -115,8 +107,7 @@ class SplashActivity : AppCompatActivity() {
 
     private fun navigateTo(destination: SplashDestination) {
         val intent = when (destination) {
-            SplashDestination.Onboarding -> Intent(this, OnboardingActivity::class.java)
-            SplashDestination.Login -> Intent(this, LoginActivity::class.java)
+            SplashDestination.SignUp -> Intent(this, SignUpActivity::class.java)
             SplashDestination.Home -> Intent(this, HomeActivity::class.java)
         }
         startActivity(

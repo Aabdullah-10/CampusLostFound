@@ -10,11 +10,20 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
+data class SessionUser(
+    val fullName: String,
+    val email: String,
+    val phoneNumber: String
+)
+
 object SessionDataStore {
     private const val DATASTORE_NAME = "session"
 
     val hasSeenOnboardingKey = booleanPreferencesKey("has_seen_onboarding")
     val authTokenKey = stringPreferencesKey("auth_token")
+    val userFullNameKey = stringPreferencesKey("user_full_name")
+    val userEmailKey = stringPreferencesKey("user_email")
+    val userPhoneNumberKey = stringPreferencesKey("user_phone_number")
 
     val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = DATASTORE_NAME)
 
@@ -37,6 +46,38 @@ object SessionDataStore {
     suspend fun Context.clearToken() {
         saveToken(null)
     }
+
+    suspend fun Context.saveUser(user: SessionUser) {
+        dataStore.edit { preferences ->
+            preferences[userFullNameKey] = user.fullName
+            preferences[userEmailKey] = user.email
+            preferences[userPhoneNumberKey] = user.phoneNumber
+        }
+    }
+
+    suspend fun Context.clearUser() {
+        dataStore.edit { preferences ->
+            preferences.remove(userFullNameKey)
+            preferences.remove(userEmailKey)
+            preferences.remove(userPhoneNumberKey)
+        }
+    }
+
+    suspend fun Context.readUser(): SessionUser? =
+        dataStore.data.map { preferences ->
+            val fullName = preferences[userFullNameKey]
+            val email = preferences[userEmailKey]
+            val phoneNumber = preferences[userPhoneNumberKey]
+            if (fullName != null || email != null || phoneNumber != null) {
+                SessionUser(
+                    fullName = fullName.orEmpty(),
+                    email = email.orEmpty(),
+                    phoneNumber = phoneNumber.orEmpty()
+                )
+            } else {
+                null
+            }
+        }.first()
 
     suspend fun Context.readHasSeenOnboarding(): Boolean =
         dataStore.data.map { preferences ->

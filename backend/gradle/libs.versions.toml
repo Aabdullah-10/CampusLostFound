@@ -1,9 +1,19 @@
 [versions]
 kotlin = "2.2.0"
 logback = "1.6.3"
+mssql = "12.8.1.jre11"
+hikari = "6.2.1"
+jbcrypt = "0.4"
+jakartaMail = "2.0.2"
+angusMail = "2.0.3"
 
 [libraries]
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+mssql-jdbc = { module = "com.microsoft.sqlserver:mssql-jdbc", version.ref = "mssql" }
+hikari-cp = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+jbcrypt = { module = "org.mindrot:jbcrypt", version.ref = "jbcrypt" }
+jakarta-mail-api = { module = "jakarta.mail:jakarta.mail-api", version.ref = "jakartaMail" }
+angus-mail = { module = "org.eclipse.angus:angus-mail", version.ref = "angusMail" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

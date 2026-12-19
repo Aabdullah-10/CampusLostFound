@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/field_surface" />
+            <stroke android:width="@dimen/field_stroke" android:color="@color/field_border" />
+            <corners android:radius="@dimen/field_radius" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_chevron_down" android:gravity="start|center_vertical" android:left="14dp" android:width="20dp" android:height="20dp" />
+</layer-list>

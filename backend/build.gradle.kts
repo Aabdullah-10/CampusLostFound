@@ -22,6 +22,11 @@ dependencies {
     implementation(ktorLibs.serialization.kotlinx.json)
     implementation(ktorLibs.server.statusPages)
     implementation(libs.logback.classic)
+    implementation(libs.mssql.jdbc)
+    implementation(libs.hikari.cp)
+    implementation(libs.jbcrypt)
+    implementation(libs.jakarta.mail.api)
+    implementation(libs.angus.mail)
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)

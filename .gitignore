@@ -12,3 +12,6 @@ captures/
 .env
 *.log
 out/
+
+backend/uploads/
+uploads/

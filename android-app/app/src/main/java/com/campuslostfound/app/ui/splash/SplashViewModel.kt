@@ -1,22 +1,21 @@
-package com.campuslostfound.app.ui.splash
+﻿package com.campuslostfound.app.ui.splash
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.campuslostfound.app.repository.SessionRepository
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.coroutineScope
 
-class SplashViewModel(private val repository: SessionRepository) : ViewModel() {
+class SplashViewModel(private val sessionRepository: SessionRepository) : ViewModel() {
     private val _destination = MutableStateFlow<SplashDestination?>(null)
     val destination: StateFlow<SplashDestination?> = _destination
 
-    private val _animationFinished = MutableStateFlow<Boolean>(false)
+    private val _animationFinished = MutableStateFlow(false)
     val animationFinished: StateFlow<Boolean> = _animationFinished
 
     val navigateTo: Flow<SplashDestination?> = combine(destination, animationFinished) { d, done ->
@@ -27,18 +26,8 @@ class SplashViewModel(private val repository: SessionRepository) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            val result = coroutineScope {
-                val seen = async { repository.hasSeenOnboarding.first() }
-                val token = async { repository.authToken.first() }
-                Pair(seen.await(), token.await())
-            }
-            val hasSeenOnboarding: Boolean = result.first
-            val authToken: String? = result.second
-            _destination.value = when {
-                !hasSeenOnboarding -> SplashDestination.Onboarding
-                authToken != null -> SplashDestination.Home
-                else -> SplashDestination.Login
-            }
+            val token = sessionRepository.authToken.first()
+            _destination.value = if (!token.isNullOrBlank()) SplashDestination.Home else SplashDestination.SignUp
         }
     }
 
@@ -50,5 +39,12 @@ class SplashViewModel(private val repository: SessionRepository) : ViewModel() {
         if (navigated) return false
         navigated = true
         return true
+    }
+
+    class Factory(private val sessionRepository: SessionRepository) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            return SplashViewModel(sessionRepository) as T
+        }
     }
 }

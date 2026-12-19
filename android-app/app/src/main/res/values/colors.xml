@@ -17,4 +17,31 @@
     <color name="green_dot">#34C759</color>
     <color name="progress_track">#E6E3F0</color>
     <color name="white">#FFFFFF</color>
+
+    <color name="primary_navy">#0B1F6B</color>
+    <color name="page_bg">#F5F6FB</color>
+    <color name="field_surface">#FFFFFF</color>
+    <color name="field_border">#D9DDE8</color>
+    <color name="field_text">#1A1C2E</color>
+    <color name="field_hint">#8A90A6</color>
+    <color name="required_red">#D32F2F</color>
+    <color name="helper_text">#6B7185</color>
+    <color name="info_tip_bg">#E8EDFB</color>
+    <color name="info_tip_text">#2B3A67</color>
+    <color name="dashed_border">#C5CBE0</color>
+    <color name="camera_circle_bg">#E8EDFB</color>
+    <color name="chip_bg_selected">#0B1F6B</color>
+    <color name="chip_bg_default">#E8EDFB</color>
+    <color name="option_card_selected_bg">#E8EDFB</color>
+    <color name="option_card_border">#D9DDE8</color>
+    <color name="badge_recommended_bg">#C8F2D4</color>
+    <color name="badge_recommended_text">#146C2E</color>
+    <color name="draft_btn_bg">#E3E8F5</color>
+    <color name="icon_muted">#6B7185</color>
+    <color name="radio_unchecked">#8A90A6</color>
+    <color name="header_icon_badge_bg">#26FFFFFF</color>
+    <color name="warning_bg">#FFF4DC</color>
+    <color name="warning_text">#7A4B00</color>
+    <color name="danger_red">#D32F2F</color>
+    <color name="lavender_bg">#E8EDFB</color>
 </resources>
