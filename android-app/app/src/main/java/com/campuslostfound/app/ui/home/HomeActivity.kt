@@ -12,6 +12,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.ArrayAdapter
 import android.widget.Toast
@@ -24,21 +25,25 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.lifecycle.lifecycleScope
 import coil.load
 import com.campuslostfound.app.BuildConfig
 import com.campuslostfound.app.R
 import com.campuslostfound.app.data.local.SessionUser
 import com.campuslostfound.app.data.remote.ApiException
+import com.campuslostfound.app.data.remote.AuthApi
 import com.campuslostfound.app.data.remote.CreateItemRequestDto
 import com.campuslostfound.app.data.remote.ItemApi
 import com.campuslostfound.app.data.remote.ItemDto
 import com.campuslostfound.app.databinding.ActivityHomeBinding
 import com.campuslostfound.app.databinding.ItemFeedCardBinding
+import com.campuslostfound.app.repository.AuthRepository
 import com.campuslostfound.app.repository.ItemRepository
 import com.campuslostfound.app.repository.SessionRepository
-import com.campuslostfound.app.ui.auth.LoginActivity
 import com.campuslostfound.app.ui.common.ArabicDateFormatter
+import com.campuslostfound.app.ui.common.navigateToUnauthenticated
 import com.campuslostfound.app.ui.common.custodyStatusLabelRes
 import com.campuslostfound.app.ui.common.resolveImageUrl
 import com.campuslostfound.app.ui.details.ItemDetailsActivity
@@ -66,7 +71,9 @@ class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
     private val sessionRepository by lazy { SessionRepository(applicationContext) }
     private val itemRepository by lazy { ItemRepository(ItemApi(BuildConfig.API_BASE_URL)) }
+    private val authRepository by lazy { AuthRepository(AuthApi(BuildConfig.API_BASE_URL)) }
     private var ownerFeed = false
+    private var authRedirected = false
     private var selectedCategory: String? = null
     private var currentAccountKey: String = "guest"
 
@@ -76,6 +83,7 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyWindowInsets()
+        setupFeedLayout()
         setupBottomNavigation()
         setupSearch()
         setupReportForm()
@@ -132,11 +140,31 @@ class HomeActivity : AppCompatActivity() {
             )
             insets
         }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.reportScrollView) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            binding.reportForm.reportFormScroll.updatePadding(bottom = ime.bottom)
+            binding.reportForm.reportBottomBar.updatePadding(
+                left = bars.left,
+                right = bars.right
+            )
+            insets
+        }
         ViewCompat.requestApplyInsets(binding.scrollRoot)
         ViewCompat.requestApplyInsets(binding.rootContainer)
         ViewCompat.requestApplyInsets(binding.accountScrollView)
+        ViewCompat.requestApplyInsets(binding.reportScrollView)
     }
 
+    private fun setupFeedLayout() {
+        val columns = resources.getInteger(R.integer.grid_span_count)
+        binding.itemFeedContainer.layoutManager = GridLayoutManager(this, columns)
+        binding.itemFeedContainer.adapter = FeedAdapter(emptyList()) { item ->
+            val intent = Intent(this, ItemDetailsActivity::class.java)
+            intent.putExtra(ItemDetailsActivity.EXTRA_ITEM_ID, item.id)
+            startActivity(intent)
+        }
+    }
     private fun setupBottomNavigation() {
         binding.bottomNavigation.selectedItemId = R.id.nav_home
         binding.bottomNavigation.setOnItemSelectedListener { item ->
@@ -313,7 +341,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun loadFeed() {
-        binding.itemFeedContainer.removeAllViews()
+        (binding.itemFeedContainer.adapter as? FeedAdapter)?.submitList(emptyList())
         binding.emptyStateCard.visibility = View.GONE
         lifecycleScope.launch {
             val token = if (ownerFeed) sessionRepository.authToken.first() else null
@@ -324,7 +352,7 @@ class HomeActivity : AppCompatActivity() {
                 category = selectedCategory,
                 owner = if (ownerFeed) "me" else null,
                 token = token,
-                publicationStatus = if (ownerFeed) "PUBLISHED" else "PUBLISHED"
+                publicationStatus = "PUBLISHED"
             )
             result.fold(
                 onSuccess = { feed ->
@@ -335,7 +363,7 @@ class HomeActivity : AppCompatActivity() {
                         items.forEach { renderItem(it) }
                     }
                 },
-                onFailure = { showFeedError() }
+                onFailure = { showFeedError(it) }
             )
         }
     }
@@ -346,37 +374,109 @@ class HomeActivity : AppCompatActivity() {
         binding.emptyStateCard.visibility = View.VISIBLE
     }
 
-    private fun showFeedError() {
+    private fun showFeedError(error: Throwable) {
+        if (handleUnauthorized(error)) return
         binding.tvEmptyTitle.setText(R.string.item_feed_error)
         binding.tvEmptySubtitle.setText(R.string.error_server_unavailable)
         binding.emptyStateCard.visibility = View.VISIBLE
     }
 
-    private fun renderItem(item: ItemDto) {
-        val card = ItemFeedCardBinding.inflate(layoutInflater, binding.itemFeedContainer, false)
-        card.tvItemType.text = getString(custodyStatusLabelRes(item.custodyStatus ?: item.status))
-        card.tvItemTitle.text = item.title.ifBlank { getString(R.string.account_not_available) }
-        card.tvItemReference.visibility = View.GONE
-        val dateText = com.campuslostfound.app.ui.common.ArabicDateFormatter.formatFull(item.foundAt ?: item.date)
-        card.tvItemDate.text = dateText
-        card.tvItemDate.visibility = if (dateText.isBlank()) View.GONE else View.VISIBLE
-        val location = com.campuslostfound.app.ui.common.cleanLocation(item.location)
-        card.tvItemMeta.text = location.ifBlank { getString(R.string.item_location_unknown) }
-        card.tvItemDescription.text = item.description?.takeIf { it.isNotBlank() }
-        card.tvItemDescription.visibility = if (card.tvItemDescription.text.isNullOrBlank()) View.GONE else View.VISIBLE
-        card.ivItemImage.load(resolveImageUrl(item.imageUrl)) {
-            placeholder(R.drawable.bg_image_placeholder)
-            error(R.drawable.bg_image_placeholder)
-            crossfade(true)
+    private fun handleUnauthorized(error: Throwable): Boolean {
+        if ((error as? ApiException)?.code != 401 || authRedirected) return false
+        authRedirected = true
+        lifecycleScope.launch {
+            sessionRepository.logout()
+            navigateToUnauthenticated(this@HomeActivity)
         }
-        card.btnDetails.setOnClickListener {
-            val intent = Intent(this, ItemDetailsActivity::class.java)
-            intent.putExtra(ItemDetailsActivity.EXTRA_ITEM_ID, item.id)
-            startActivity(intent)
-        }
-        binding.itemFeedContainer.addView(card.root)
+        return true
     }
 
+    private fun renderItem(item: ItemDto) {
+        val adapter = binding.itemFeedContainer.adapter as? FeedAdapter ?: return
+        val current = adapter.items.toMutableList()
+        current += item
+        adapter.submitList(current)
+    }
+
+    private fun reviewStatusBadge(item: ItemDto): Triple<String, Int, Int>? {
+        val delivered = !item.deliveredAt.isNullOrBlank() || item.status.equals("DELIVERED", ignoreCase = true)
+        if (delivered) {
+            return Triple(
+                getString(R.string.item_review_status_delivered),
+                R.drawable.bg_item_status_delivered,
+                R.color.status_delivered_text
+            )
+        }
+        return when (item.reviewStatus?.trim()?.uppercase()) {
+            "PENDING" -> Triple(
+                getString(R.string.item_review_status_pending),
+                R.drawable.bg_item_status_pending,
+                R.color.status_pending_text
+            )
+            "APPROVED" -> Triple(
+                getString(R.string.item_review_status_approved),
+                R.drawable.bg_item_status_approved,
+                R.color.status_approved_text
+            )
+            "REJECTED" -> {
+                val reason = item.rejectReason?.trim().orEmpty()
+                val label = if (reason.isBlank()) {
+                    getString(R.string.item_review_status_rejected)
+                } else {
+                    getString(R.string.item_review_status_rejected) + " - " + reason
+                }
+                Triple(label, R.drawable.bg_item_status_rejected, R.color.status_rejected_text)
+            }
+            else -> null
+        }
+    }
+
+    private inner class FeedAdapter(
+        var items: List<ItemDto>,
+        private val onDetails: (ItemDto) -> Unit
+    ) : RecyclerView.Adapter<FeedAdapter.FeedViewHolder>() {
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FeedViewHolder {
+            val card = ItemFeedCardBinding.inflate(layoutInflater, parent, false)
+            return FeedViewHolder(card)
+        }
+
+        override fun onBindViewHolder(holder: FeedViewHolder, position: Int) = holder.bind(items[position])
+
+        override fun getItemCount(): Int = items.size
+
+        fun submitList(newItems: List<ItemDto>) {
+            items = newItems
+            notifyDataSetChanged()
+        }
+
+        inner class FeedViewHolder(private val card: ItemFeedCardBinding) : RecyclerView.ViewHolder(card.root) {
+            fun bind(item: ItemDto) {
+                card.tvItemType.text = getString(custodyStatusLabelRes(item.custodyStatus ?: item.status))
+                card.tvItemTitle.text = item.title.ifBlank { getString(R.string.account_not_available) }
+                card.tvItemReference.visibility = View.GONE
+                val badge = reviewStatusBadge(item)
+                card.tvReviewStatus.visibility = if (badge == null) View.GONE else View.VISIBLE
+                if (badge != null) {
+                    card.tvReviewStatus.text = badge.first
+                    card.tvReviewStatus.setBackgroundResource(badge.second)
+                    card.tvReviewStatus.setTextColor(ContextCompat.getColor(this@HomeActivity, badge.third))
+                }
+                val dateText = com.campuslostfound.app.ui.common.ArabicDateFormatter.formatFull(item.foundAt ?: item.date)
+                card.tvItemDate.text = dateText
+                card.tvItemDate.visibility = if (dateText.isBlank()) View.GONE else View.VISIBLE
+                val location = com.campuslostfound.app.ui.common.cleanLocation(item.location)
+                card.tvItemMeta.text = location.ifBlank { getString(R.string.item_location_unknown) }
+                card.tvItemDescription.text = item.description?.takeIf { it.isNotBlank() }
+                card.tvItemDescription.visibility = if (card.tvItemDescription.text.isNullOrBlank()) View.GONE else View.VISIBLE
+                card.ivItemImage.load(resolveImageUrl(item.imageUrl)) {
+                    placeholder(R.drawable.bg_image_placeholder)
+                    error(R.drawable.bg_image_placeholder)
+                    crossfade(true)
+                }
+                card.btnDetails.setOnClickListener { onDetails(item) }
+            }
+        }
+    }
     private var selectedImageUri: Uri? = null
     private var selectedFoundDate: LocalDate? = null
     private var selectedFoundTime: LocalTime? = null
@@ -588,6 +688,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun handleReportSubmitError(error: Throwable) {
+        if (handleUnauthorized(error)) return
         val message = when (error) {
             is ApiException -> error.message ?: getString(R.string.found_report_submit_error)
             is UnknownHostException -> getString(R.string.error_no_internet)
@@ -821,16 +922,18 @@ class HomeActivity : AppCompatActivity() {
 
     private fun logout() {
         lifecycleScope.launch {
+            val token = sessionRepository.authToken.first()
+            if (!token.isNullOrBlank()) {
+                runCatching { authRepository.logout(token) }
+            }
             sessionRepository.logout()
-            val intent = Intent(this@HomeActivity, LoginActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
-            finish()
+            navigateToUnauthenticated(this@HomeActivity)
         }
     }
 
     override fun onDestroy() {
         itemRepository.close()
+        authRepository.close()
         super.onDestroy()
     }
 
@@ -861,3 +964,4 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 }
+

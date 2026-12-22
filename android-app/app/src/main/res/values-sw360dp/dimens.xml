@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_horizontal_padding">20dp</dimen>
+    <dimen name="screen_vertical_padding">20dp</dimen>
+    <dimen name="image_picker_height">180dp</dimen>
+    <dimen name="feed_image_height">200dp</dimen>
+    <dimen name="splash_content_side_padding">32dp</dimen>
+    <dimen name="splash_progress_width">200dp</dimen>
+    <dimen name="text_28sp">30sp</dimen>
+    <dimen name="autosize_step_granularity">1sp</dimen>
+</resources>

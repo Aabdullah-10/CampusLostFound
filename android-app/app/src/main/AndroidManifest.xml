@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools">
 
@@ -69,7 +69,20 @@
                 android:windowSoftInputMode="adjustResize"/>
         <activity
                 android:name=".ui.home.HomeActivity"
-                android:exported="false"/>
+                android:exported="false"
+                android:windowSoftInputMode="adjustResize"/>
+        <activity
+                android:name=".ui.admin.AdminActivity"
+                android:exported="false"
+                android:windowSoftInputMode="adjustResize"/>
+        <activity
+                android:name=".ui.admin.AdminReportDetailsActivity"
+                android:exported="false"
+                android:windowSoftInputMode="adjustResize"/>
+        <activity
+                android:name=".ui.admin.AdminEditActivity"
+                android:exported="false"
+                android:windowSoftInputMode="adjustResize"/>
         <activity
                 android:name=".ui.details.ItemDetailsActivity"
                 android:exported="false"/>

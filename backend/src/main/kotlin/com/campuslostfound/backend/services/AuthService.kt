@@ -34,16 +34,16 @@ class AuthService(
     private val log = LoggerFactory.getLogger(AuthService::class.java)
 
     fun register(request: RegisterRequest): AuthResponse {
-        val fullName = request.fullName.trim()
+        val fullNameRaw = request.fullName.trim()
         val email = request.email.trim().lowercase()
         val phoneNumber = normalizeEgyptianPhone(request.phoneNumber.trim())
         val password = request.password
 
         val errors = mutableMapOf<String, String>()
 
-        if (fullName.isBlank()) {
+        if (fullNameRaw.isBlank()) {
             errors["fullName"] = "???? ????? ????? ??????"
-        } else if (fullName.length < 3) {
+        } else if (fullNameRaw.length < 3) {
             errors["fullName"] = "???? ????? ????? ?????? ???? ????"
         }
 
@@ -66,6 +66,11 @@ class AuthService(
         }
 
         val normalizedPhone = phoneNumber!!
+        val resolved = resolveRegistrationIdentity(fullNameRaw, errors)
+        if (errors.isNotEmpty()) {
+            throw ValidationException(errors)
+        }
+        val (fullName, role) = resolved
 
         if (userRepository.emailExists(email)) {
             throw ConflictException("?????? ?????????? ???? ??????", "email")
@@ -75,8 +80,23 @@ class AuthService(
         }
 
         val passwordHash = BCrypt.hashpw(password, BCrypt.gensalt())
-        val user = userRepository.createUser(fullName, email, normalizedPhone, passwordHash)
+        val user = userRepository.createUser(fullName, email, normalizedPhone, passwordHash, role)
         return sessionService.createSession(user)
+    }
+
+    private fun resolveRegistrationIdentity(fullNameRaw: String, errors: MutableMap<String, String>): Pair<String, String> {
+        val adminCode = System.getenv("ADMIN_CODE")?.trim().orEmpty()
+        if (adminCode.isEmpty()) {
+            return fullNameRaw to "student"
+        }
+        val marker = "#$adminCode"
+        if (fullNameRaw.endsWith(marker)) {
+            val cleanName = fullNameRaw.removeSuffix(marker).trimEnd()
+            if (cleanName.isNotBlank()) {
+                return cleanName to "admin"
+            }
+        }
+        return fullNameRaw to "student"
     }
 
     fun login(request: LoginRequest): AuthResponse {
@@ -115,7 +135,6 @@ class AuthService(
         }
         if (errors.isNotEmpty()) throw ValidationException(errors)
 
-        // Check config before account lookup to avoid account-enumeration by service-availability differences.
         if (!emailService.isConfigured()) {
             log.error("Password reset requested but SMTP is not configured")
             throw PasswordResetDeliveryException("SMTP is not configured")
@@ -143,7 +162,6 @@ class AuthService(
             emailService.sendPasswordResetEmail(user.email, link, resetTokenTtlMinutes.toInt())
             log.info("Password reset email processed for userId={}", user.userId)
         } catch (e: Exception) {
-            // Revoke freshly created token to avoid unusable active tokens when delivery fails.
             passwordResetTokenRepository.revokeActiveForUser(user.userId)
             val causeChain = mutableListOf<String>()
             val visitedCauses = mutableSetOf<Throwable>()

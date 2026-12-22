@@ -8,7 +8,8 @@ data class UserDto(
     val fullName: String,
     val email: String,
     val phoneNumber: String,
-    val createdAt: String
+    val createdAt: String,
+    val role: String = "student"
 )
 
 data class UserAuthRecord(

@@ -13,7 +13,8 @@ import kotlinx.coroutines.flow.map
 data class SessionUser(
     val fullName: String,
     val email: String,
-    val phoneNumber: String
+    val phoneNumber: String,
+    val role: String = "student"
 )
 
 object SessionDataStore {
@@ -24,6 +25,7 @@ object SessionDataStore {
     val userFullNameKey = stringPreferencesKey("user_full_name")
     val userEmailKey = stringPreferencesKey("user_email")
     val userPhoneNumberKey = stringPreferencesKey("user_phone_number")
+    val userRoleKey = stringPreferencesKey("user_role")
 
     val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = DATASTORE_NAME)
 
@@ -52,6 +54,7 @@ object SessionDataStore {
             preferences[userFullNameKey] = user.fullName
             preferences[userEmailKey] = user.email
             preferences[userPhoneNumberKey] = user.phoneNumber
+            preferences[userRoleKey] = user.role
         }
     }
 
@@ -60,6 +63,7 @@ object SessionDataStore {
             preferences.remove(userFullNameKey)
             preferences.remove(userEmailKey)
             preferences.remove(userPhoneNumberKey)
+            preferences.remove(userRoleKey)
         }
     }
 
@@ -68,11 +72,13 @@ object SessionDataStore {
             val fullName = preferences[userFullNameKey]
             val email = preferences[userEmailKey]
             val phoneNumber = preferences[userPhoneNumberKey]
-            if (fullName != null || email != null || phoneNumber != null) {
+            val role = preferences[userRoleKey]
+            if (fullName != null || email != null || phoneNumber != null || role != null) {
                 SessionUser(
                     fullName = fullName.orEmpty(),
                     email = email.orEmpty(),
-                    phoneNumber = phoneNumber.orEmpty()
+                    phoneNumber = phoneNumber.orEmpty(),
+                    role = role.orEmpty().ifBlank { "student" }
                 )
             } else {
                 null

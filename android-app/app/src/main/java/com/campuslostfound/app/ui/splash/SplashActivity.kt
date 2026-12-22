@@ -18,11 +18,17 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.campuslostfound.app.BuildConfig
 import com.campuslostfound.app.R
+import com.campuslostfound.app.data.remote.AuthApi
 import com.campuslostfound.app.databinding.ActivitySplashBinding
+import com.campuslostfound.app.repository.AuthRepository
 import com.campuslostfound.app.repository.SessionRepository
+import com.campuslostfound.app.ui.admin.AdminActivity
+import com.campuslostfound.app.ui.auth.LoginActivity
 import com.campuslostfound.app.ui.home.HomeActivity
 import com.campuslostfound.app.ui.signup.SignUpActivity
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 class SplashActivity : AppCompatActivity() {
@@ -31,6 +37,7 @@ class SplashActivity : AppCompatActivity() {
     private var hasNavigated = false
     private val dotAnimators = mutableListOf<Animator>()
     private var progressAnimator: Animator? = null
+    private val authApi by lazy { AuthApi(BuildConfig.API_BASE_URL) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -39,7 +46,8 @@ class SplashActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         val sessionRepository = SessionRepository(applicationContext)
-        viewModel = ViewModelProvider(this, SplashViewModel.Factory(sessionRepository))[SplashViewModel::class.java]
+        val authRepository = AuthRepository(authApi)
+        viewModel = ViewModelProvider(this, SplashViewModel.Factory(sessionRepository, authRepository))[SplashViewModel::class.java]
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         applySystemBarInsets()
@@ -54,10 +62,22 @@ class SplashActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.navigateTo.collect { destination ->
-                    if (destination != null && !hasNavigated && viewModel.tryNavigate(destination)) {
-                        hasNavigated = true
-                        navigateTo(destination)
+                launch {
+                    viewModel.navigateTo.collect { destination ->
+                        if (destination == null || hasNavigated) return@collect
+                        if (destination == SplashDestination.Retry) {
+                            if (viewModel.errorMessageRes.value == null) showRetryState()
+                            return@collect
+                        }
+                        if (viewModel.tryNavigate(destination)) {
+                            hasNavigated = true
+                            navigateTo(destination)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.errorMessageRes.collect { messageRes ->
+                        if (messageRes != null) showRetryState(messageRes)
                     }
                 }
             }
@@ -109,6 +129,8 @@ class SplashActivity : AppCompatActivity() {
         val intent = when (destination) {
             SplashDestination.SignUp -> Intent(this, SignUpActivity::class.java)
             SplashDestination.Home -> Intent(this, HomeActivity::class.java)
+            SplashDestination.Admin -> Intent(this, AdminActivity::class.java)
+            SplashDestination.Retry -> return
         }
         startActivity(
             intent,
@@ -117,11 +139,19 @@ class SplashActivity : AppCompatActivity() {
         finish()
     }
 
+    private fun showRetryState(messageRes: Int? = null) {
+        val textRes = messageRes ?: viewModel.errorMessageRes.value ?: R.string.error_server_unavailable
+        Snackbar.make(binding.root, getString(textRes), Snackbar.LENGTH_INDEFINITE)
+            .setAction(R.string.admin_retry) { viewModel.retry() }
+            .show()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
         progressAnimator?.cancel()
         progressAnimator = null
         dotAnimators.forEach { it.cancel() }
         dotAnimators.clear()
+        authApi.close()
     }
 }

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemCardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_12dp"
+    android:background="@drawable/bg_item_card"
+    android:clipToOutline="true"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layoutDirection="rtl"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvAdminItemTitle"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/field_text"
+            android:textSize="@dimen/text_16sp"
+            android:textStyle="bold"
+            tools:text="محفظة سوداء" />
+
+        <TextView
+            android:id="@+id/tvAdminItemStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_8dp"
+            android:background="@drawable/bg_item_status_pending"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingStart="@dimen/spacing_10dp"
+            android:paddingTop="@dimen/spacing_6dp"
+            android:paddingEnd="@dimen/spacing_10dp"
+            android:paddingBottom="@dimen/spacing_6dp"
+            android:textColor="@color/status_pending_text"
+            android:textSize="@dimen/text_12sp"
+            android:textStyle="bold"
+            tools:text="قيد المراجعة" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvAdminItemCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_12dp"
+        android:textColor="@color/text_body"
+        android:textSize="@dimen/text_13sp" />
+
+    <TextView
+        android:id="@+id/tvAdminItemLocation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/helper_text"
+        android:textSize="@dimen/text_13sp" />
+
+    <TextView
+        android:id="@+id/tvAdminItemOwner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/helper_text"
+        android:textSize="@dimen/text_13sp" />
+
+    <TextView
+        android:id="@+id/tvAdminItemDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/verified_blue"
+        android:textSize="@dimen/text_12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_12dp"
+        android:layoutDirection="rtl"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnEditItem"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_secondary"
+            android:minHeight="@dimen/touch_target_min"
+            android:text="@string/admin_item_edit"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_navy" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnDeleteItem"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_logout_button"
+            android:minHeight="@dimen/touch_target_min"
+            android:text="@string/admin_item_delete"
+            android:textAllCaps="false"
+            android:textColor="@color/danger_red" />
+    </LinearLayout>
+</LinearLayout>

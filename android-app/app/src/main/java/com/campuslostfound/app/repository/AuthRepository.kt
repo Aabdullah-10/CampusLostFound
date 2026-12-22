@@ -41,4 +41,10 @@ class AuthRepository(private val api: AuthApi) {
             )
         )
     }
+
+    suspend fun validateSession(token: String): Result<Boolean> = api.validateSession(token)
+
+    suspend fun logout(token: String): Result<Unit> = api.logout(token)
+
+    fun close() = api.close()
 }

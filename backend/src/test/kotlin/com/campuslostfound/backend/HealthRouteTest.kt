@@ -1,10 +1,12 @@
-package com.campuslostfound.backend
+﻿package com.campuslostfound.backend
 
 import com.campuslostfound.backend.plugins.configureRouting
 import com.campuslostfound.backend.repositories.ItemRepository
 import com.campuslostfound.backend.repositories.PasswordResetTokenRepository
 import com.campuslostfound.backend.repositories.SessionRepository
+import com.campuslostfound.backend.repositories.AdminRepository
 import com.campuslostfound.backend.repositories.UserRepository
+import com.campuslostfound.backend.services.AdminService
 import com.campuslostfound.backend.services.AuthService
 import com.campuslostfound.backend.services.ImageStorageService
 import com.campuslostfound.backend.services.ItemService
@@ -44,19 +46,23 @@ class HealthRouteTest {
         }
         application {
             val sessionService = SessionService(SessionRepository())
+            val userRepository = UserRepository()
             val authService = AuthService(
-                userRepository = UserRepository(),
+                userRepository = userRepository,
                 sessionService = sessionService,
                 passwordResetTokenRepository = PasswordResetTokenRepository(),
                 emailService = SmtpEmailService(false, null, 587, null, null, null, "test", true, false),
                 resetBaseUrl = "http://localhost/reset-password",
                 resetTokenTtlMinutes = 15
             )
+            val imageStorage = ImageStorageService(createTempDirectory().toString())
             configureRouting(
                 authService,
                 sessionService,
-                ItemService(ItemRepository(), ImageStorageService(createTempDirectory().toString())),
-                ImageStorageService(createTempDirectory().toString())
+                ItemService(ItemRepository(), imageStorage),
+                imageStorage,
+                AdminService(AdminRepository()),
+                userRepository
             )
         }
         val response = client.get("/health")

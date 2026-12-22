@@ -1,4 +1,4 @@
-package com.campuslostfound.backend.repositories
+﻿package com.campuslostfound.backend.repositories
 
 import com.campuslostfound.backend.database.DatabaseFactory
 import com.campuslostfound.backend.models.UserAuthRecord
@@ -30,12 +30,12 @@ open class UserRepository {
         }
     }
 
-    open fun createUser(fullName: String, email: String, phoneNumber: String, passwordHash: String): UserDto {
+    open fun createUser(fullName: String, email: String, phoneNumber: String, passwordHash: String, role: String = "student"): UserDto {
         DatabaseFactory.connection().use { connection ->
             connection.prepareStatement(
                 """
-                INSERT INTO dbo.Users (FullName, Email, PhoneNumber, PasswordHash, CreatedAt)
-                VALUES (?, ?, ?, ?, SYSUTCDATETIME());
+                INSERT INTO dbo.Users (FullName, Email, PhoneNumber, PasswordHash, Role, CreatedAt)
+                VALUES (?, ?, ?, ?, ?, SYSUTCDATETIME());
                 """.trimIndent(),
                 Statement.RETURN_GENERATED_KEYS
             ).use { statement ->
@@ -43,11 +43,12 @@ open class UserRepository {
                 statement.setString(2, email)
                 statement.setString(3, phoneNumber)
                 statement.setString(4, passwordHash)
+                statement.setString(5, role)
                 statement.executeUpdate()
                 statement.generatedKeys.use { keys ->
                     if (keys.next()) {
                         val id = keys.getLong(1)
-                        return findById(id) ?: UserDto(id, fullName, email, phoneNumber, Instant.now().toString())
+                        return findById(id) ?: UserDto(id, fullName, email, phoneNumber, Instant.now().toString(), role)
                     }
                 }
             }
@@ -59,7 +60,7 @@ open class UserRepository {
         DatabaseFactory.connection().use { connection ->
             connection.prepareStatement(
                 """
-                SELECT TOP (1) UserId, FullName, Email, PhoneNumber, PasswordHash, CreatedAt
+                SELECT TOP (1) UserId, FullName, Email, PhoneNumber, PasswordHash, CreatedAt, ISNULL(Role,N'student') AS Role
                 FROM dbo.Users
                 WHERE Email = ? OR PhoneNumber = ? OR PhoneNumber = ?
                 """.trimIndent()
@@ -75,9 +76,10 @@ open class UserRepository {
                                 userId = resultSet.getLong("UserId"),
                                 fullName = resultSet.getString("FullName"),
                                 email = resultSet.getString("Email"),
-                                phoneNumber = resultSet.getString("PhoneNumber"),
-                                createdAt = createdAt?.toInstant()?.toString() ?: ""
-                            ),
+                                 phoneNumber = resultSet.getString("PhoneNumber"),
+                                 createdAt = createdAt?.toInstant()?.toString() ?: "",
+                                 role = resultSet.getString("Role") ?: "student"
+                             ),
                             passwordHash = resultSet.getString("PasswordHash")
                         )
                     }
@@ -90,7 +92,7 @@ open class UserRepository {
     open fun findById(id: Long): UserDto? {
         DatabaseFactory.connection().use { connection ->
             connection.prepareStatement(
-                "SELECT UserId, FullName, Email, PhoneNumber, CreatedAt FROM dbo.Users WHERE UserId = ?"
+                "SELECT UserId, FullName, Email, PhoneNumber, CreatedAt, ISNULL(Role,N'student') AS Role FROM dbo.Users WHERE UserId = ?"
             ).use { statement ->
                 statement.setLong(1, id)
                 statement.executeQuery().use { resultSet ->
@@ -101,7 +103,8 @@ open class UserRepository {
                             fullName = resultSet.getString("FullName"),
                             email = resultSet.getString("Email"),
                             phoneNumber = resultSet.getString("PhoneNumber"),
-                            createdAt = createdAt?.toInstant()?.toString() ?: ""
+                            createdAt = createdAt?.toInstant()?.toString() ?: "",
+                            role = resultSet.getString("Role") ?: "student"
                         )
                     }
                 }
@@ -113,7 +116,7 @@ open class UserRepository {
     open fun findByEmail(email: String): UserDto? {
         DatabaseFactory.connection().use { connection ->
             connection.prepareStatement(
-                "SELECT TOP (1) UserId, FullName, Email, PhoneNumber, CreatedAt FROM dbo.Users WHERE Email = ?"
+                "SELECT TOP (1) UserId, FullName, Email, PhoneNumber, CreatedAt, ISNULL(Role,N'student') AS Role FROM dbo.Users WHERE Email = ?"
             ).use { statement ->
                 statement.setString(1, email)
                 statement.executeQuery().use { resultSet ->
@@ -124,7 +127,8 @@ open class UserRepository {
                             fullName = resultSet.getString("FullName"),
                             email = resultSet.getString("Email"),
                             phoneNumber = resultSet.getString("PhoneNumber"),
-                            createdAt = createdAt?.toInstant()?.toString() ?: ""
+                            createdAt = createdAt?.toInstant()?.toString() ?: "",
+                            role = resultSet.getString("Role") ?: "student"
                         )
                     }
                 }
@@ -143,4 +147,3 @@ open class UserRepository {
         }
     }
 }
-

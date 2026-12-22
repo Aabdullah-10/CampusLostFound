@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_horizontal_padding">24dp</dimen>
+    <dimen name="screen_vertical_padding">20dp</dimen>
+    <dimen name="content_max_width">560dp</dimen>
+    <dimen name="auth_content_max_width">520dp</dimen>
+    <dimen name="field_height">52dp</dimen>
+    <dimen name="image_picker_height">200dp</dimen>
+    <dimen name="feed_image_height">200dp</dimen>
+    <dimen name="bottom_nav_icon_area">40dp</dimen>
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="section_gap">16dp</dimen>
+    <dimen name="autosize_step_granularity">1sp</dimen>
+</resources>

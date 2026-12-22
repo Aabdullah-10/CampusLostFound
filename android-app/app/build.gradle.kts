@@ -14,7 +14,7 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        val apiBaseUrl = (project.findProperty("API_BASE_URL") as String?) ?: "http://192.168.1.10:8081"
+        val apiBaseUrl = (project.findProperty("API_BASE_URL") as String?) ?: "http://127.0.0.1:8081"
         buildConfigField("String", "API_BASE_URL", "\"" + apiBaseUrl + "\"")
     }
 

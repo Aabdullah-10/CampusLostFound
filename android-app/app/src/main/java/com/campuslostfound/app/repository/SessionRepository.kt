@@ -26,6 +26,10 @@ class SessionRepository(private val context: Context) {
         preferences[SessionDataStore.authTokenKey]
     }
 
+    val userRole: Flow<String?> = ds.data.map { preferences ->
+        preferences[SessionDataStore.userRoleKey]
+    }
+
     suspend fun setOnboardingSeen() = context.setOnboardingSeen(true)
 
     suspend fun saveToken(token: String?) = context.saveToken(token)
@@ -35,8 +39,8 @@ class SessionRepository(private val context: Context) {
         context.clearUser()
     }
 
-    suspend fun saveUser(fullName: String, email: String, phoneNumber: String) {
-        context.saveUser(SessionUser(fullName, email, phoneNumber))
+    suspend fun saveUser(fullName: String, email: String, phoneNumber: String, role: String = "student") {
+        context.saveUser(SessionUser(fullName, email, phoneNumber, role))
     }
 
     suspend fun readUser(): SessionUser? = context.readUser()

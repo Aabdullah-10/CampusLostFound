@@ -18,13 +18,15 @@ open class ItemRepository {
         requesterUserId: Long?,
         limit: Int,
         offset: Int,
-        publicationStatus: String? = "PUBLISHED"
+        publicationStatus: String? = "PUBLISHED",
+        reviewStatus: String? = null,
+        excludeDelivered: Boolean = false
     ): Pair<List<ItemDto>, Int> {
-        val (whereClause, params) = buildWhere(type, query, location, category, ownerId, publicationStatus)
+        val (whereClause, params) = buildWhere(type, query, location, category, ownerId, publicationStatus, reviewStatus, excludeDelivered)
         val total = count(whereClause, params)
         val items = DatabaseFactory.connection().use { connection ->
             val sql = """
-                SELECT ItemKey, ItemType, ItemId, Title, Description, Category, Location, LocationTags, ItemDate, ContactInfo, Status, PublicationStatus, HandoverOffice, CreatedAt, UpdatedAt, PublishedAt, OwnerName, OwnerId, ImageUrl, FinderName, Phone, ShowPhone
+                SELECT ItemKey, ItemType, ItemId, Title, Description, Category, Location, LocationTags, ItemDate, ContactInfo, Status, PublicationStatus, HandoverOffice, CreatedAt, UpdatedAt, PublishedAt, OwnerName, OwnerId, ImageUrl, FinderName, Phone, ShowPhone, ReviewStatus, RejectReason, DeliveredAt
                 FROM (
                     $UNION_QUERY
                 ) AS Items
@@ -69,8 +71,9 @@ open class ItemRepository {
                 SELECT TOP (1) ? AS ItemKey, ? AS ItemType, i.$idColumn AS ItemId, i.Title, i.Description,
                        i.Category, i.Location, $locationTagsExpr AS LocationTags, i.$dateColumn AS ItemDate, i.$contactColumn AS ContactInfo, i.Status,
                        $publicationStatusExpr AS PublicationStatus, $handoverOfficeExpr AS HandoverOffice,
-                       i.CreatedAt, $updatedAtExpr AS UpdatedAt, $publishedAtExpr AS PublishedAt,
-                       u.FullName AS OwnerName, i.UserId AS OwnerId, i.ImageUrl, i.FinderName, i.Phone, i.ShowPhone
+                        i.CreatedAt, $updatedAtExpr AS UpdatedAt, $publishedAtExpr AS PublishedAt,
+                        u.FullName AS OwnerName, i.UserId AS OwnerId, i.ImageUrl, i.FinderName, i.Phone, i.ShowPhone,
+                        i.ReviewStatus, i.RejectReason, i.DeliveredAt
                 FROM dbo.$table AS i
                 INNER JOIN dbo.Users AS u ON u.UserId = i.UserId
                 WHERE i.$idColumn = ?
@@ -109,9 +112,9 @@ open class ItemRepository {
                 """
                 INSERT INTO dbo.FoundItems (
                     UserId, Title, Description, Category, Location, LocationTags, FoundDate, HandoverInfo, HandoverOffice, Status,
-                    PublicationStatus, PublishedAt, UpdatedAt, ImageUrl, FinderName, Phone, ShowPhone, CreatedAt
+                    PublicationStatus, PublishedAt, UpdatedAt, ImageUrl, FinderName, Phone, ShowPhone, CreatedAt, ReviewStatus
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, SYSUTCDATETIME(), ?, ?, ?, ?, SYSUTCDATETIME());
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, SYSUTCDATETIME(), ?, ?, ?, ?, SYSUTCDATETIME(), N'pending');
                 """.trimIndent(),
                 Statement.RETURN_GENERATED_KEYS
             ).use { statement ->
@@ -233,7 +236,7 @@ open class ItemRepository {
             }
         }
 
-    private fun buildWhere(type: String?, query: String?, location: String?, category: String?, ownerId: Long?, publicationStatus: String?): Pair<String, List<Any>> {
+    private fun buildWhere(type: String?, query: String?, location: String?, category: String?, ownerId: Long?, publicationStatus: String?, reviewStatus: String?, excludeDelivered: Boolean): Pair<String, List<Any>> {
         val clauses = mutableListOf<String>()
         val params = mutableListOf<Any>()
         if (!type.isNullOrBlank() && type != "all") {
@@ -261,6 +264,13 @@ open class ItemRepository {
             clauses += "PublicationStatus = ?"
             params += publicationStatus
         }
+        if (!reviewStatus.isNullOrBlank()) {
+            clauses += "ReviewStatus = ?"
+            params += reviewStatus
+        }
+        if (excludeDelivered) {
+            clauses += "DeliveredAt IS NULL"
+        }
         val whereClause = if (clauses.isEmpty()) "" else "WHERE ${clauses.joinToString(" AND ")}"
         return whereClause to params
     }
@@ -279,6 +289,7 @@ open class ItemRepository {
         val createdAt = resultSet.getTimestamp("CreatedAt")
         val updatedAt = resultSet.getTimestamp("UpdatedAt")
         val publishedAt = resultSet.getTimestamp("PublishedAt")
+        val deliveredAt = resultSet.getTimestamp("DeliveredAt")
         val ownerId = resultSet.getLong("OwnerId")
         val isMine = requesterUserId != null && requesterUserId == ownerId
         val showPhone = resultSet.getBoolean("ShowPhone")
@@ -311,7 +322,10 @@ open class ItemRepository {
             updatedAt = updatedAt?.toInstant()?.toString(),
             publishedAt = publishedAt?.toInstant()?.toString(),
             publicationStatus = publicationStatus,
-            ownerName = resultSet.getString("OwnerName")
+            ownerName = resultSet.getString("OwnerName"),
+            reviewStatus = resultSet.getString("ReviewStatus"),
+            rejectReason = resultSet.getString("RejectReason"),
+            deliveredAt = deliveredAt?.toInstant()?.toString()
         )
     }
 
@@ -327,9 +341,9 @@ open class ItemRepository {
                    CAST(NULL AS NVARCHAR(300)) AS LocationTags,
                    l.LostDate AS ItemDate, l.ContactInfo AS ContactInfo, l.Status, N'PUBLISHED' AS PublicationStatus,
                    CAST(NULL AS NVARCHAR(200)) AS HandoverOffice,
-                   l.CreatedAt, CAST(NULL AS DATETIME2(3)) AS UpdatedAt, l.CreatedAt AS PublishedAt,
-                   u.FullName AS OwnerName, l.UserId AS OwnerId,
-                   l.ImageUrl, l.FinderName, l.Phone, l.ShowPhone
+                    l.CreatedAt, CAST(NULL AS DATETIME2(3)) AS UpdatedAt, l.CreatedAt AS PublishedAt,
+                    u.FullName AS OwnerName, l.UserId AS OwnerId,
+                    l.ImageUrl, l.FinderName, l.Phone, l.ShowPhone, l.ReviewStatus, l.RejectReason, l.DeliveredAt
             FROM dbo.LostItems AS l
             INNER JOIN dbo.Users AS u ON u.UserId = l.UserId
             UNION ALL
@@ -338,9 +352,9 @@ open class ItemRepository {
                    f.LocationTags,
                    f.FoundDate AS ItemDate, f.HandoverInfo AS ContactInfo, f.Status, ISNULL(f.PublicationStatus, N'PUBLISHED') AS PublicationStatus,
                    f.HandoverOffice,
-                   f.CreatedAt, f.UpdatedAt, f.PublishedAt,
-                   u.FullName AS OwnerName, f.UserId AS OwnerId,
-                   f.ImageUrl, f.FinderName, f.Phone, f.ShowPhone
+                    f.CreatedAt, f.UpdatedAt, f.PublishedAt,
+                    u.FullName AS OwnerName, f.UserId AS OwnerId,
+                    f.ImageUrl, f.FinderName, f.Phone, f.ShowPhone, f.ReviewStatus, f.RejectReason, f.DeliveredAt
             FROM dbo.FoundItems AS f
             INNER JOIN dbo.Users AS u ON u.UserId = f.UserId
         """

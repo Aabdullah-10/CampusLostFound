@@ -16,12 +16,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            app:layout_constraintGuide_percent="0.33"/>
+            app:layout_constraintGuide_percent="@dimen/splash_content_guideline_percent"/>
 
     <!-- (b) CONTENT GROUP -->
     <LinearLayout
             android:id="@+id/contentGroup"
-            android:layout_width="0dp"
+            android:layout_width="@dimen/spacing_0dp"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
@@ -44,10 +44,10 @@
             <!-- LOGO GLOW (drawn first, behind everything) -->
             <View
                     android:id="@+id/logoGlow"
-                    android:layout_width="150dp"
-                    android:layout_height="150dp"
+                    android:layout_width="@dimen/splash_logo_glow_size"
+                    android:layout_height="@dimen/splash_logo_glow_size"
                     android:layout_gravity="top|center_horizontal"
-                    android:layout_marginTop="-31dp"
+                    android:layout_marginTop="@dimen/splash_logo_glow_offset"
                     android:background="@drawable/bg_logo_glow"/>
 
             <!-- LOGO CARD -->
@@ -73,8 +73,8 @@
                         android:layout_width="@dimen/splash_search_badge_size"
                         android:layout_height="@dimen/splash_search_badge_size"
                         android:background="@drawable/bg_teal_circle"
-                        android:layout_gravity="left|top"
-                        android:layout_marginLeft="@dimen/splash_search_badge_margin_left"
+                        android:layout_gravity="start|top"
+                        android:layout_marginStart="@dimen/splash_search_badge_margin_start"
                         android:layout_marginTop="@dimen/splash_search_badge_margin_top">
 
                     <ImageView
@@ -105,13 +105,13 @@
 
                 <View
                         android:layout_width="@dimen/splash_safe_pill_gap"
-                        android:layout_height="0dp"/>
+                        android:layout_height="@dimen/spacing_0dp"/>
 
                 <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/splash_safe_campus"
-                        android:textSize="10sp"
+                        android:textSize="@dimen/text_10sp"
                         android:textColor="@color/text_subtitle"
                         android:fontFamily="sans-serif-medium"
                         style="@style/TextAppearance.App.Medium"/>
@@ -124,7 +124,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/splash_title"
-                android:textSize="22sp"
+                android:textSize="@dimen/text_22sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_title"
                 android:layout_marginTop="@dimen/splash_title_margin_top"
@@ -137,7 +137,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/splash_subtitle"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_14sp"
                 android:textColor="@color/text_subtitle"
                 android:layout_marginTop="@dimen/splash_subtitle_margin_top"
                 android:layout_gravity="center_horizontal"/>
@@ -148,7 +148,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/splash_description"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_12sp"
                 android:textColor="@color/text_body"
                 android:lineHeight="@dimen/splash_description_line_height"
                 android:layout_marginTop="@dimen/splash_description_margin_top"
@@ -222,13 +222,13 @@
 
             <View
                     android:layout_width="@dimen/splash_welcome_row_gap"
-                    android:layout_height="0dp"/>
+                    android:layout_height="@dimen/spacing_0dp"/>
 
             <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/splash_welcome"
-                    android:textSize="11sp"
+                    android:textSize="@dimen/text_11sp"
                     android:textColor="@color/text_secondary"
                     android:fontFamily="sans-serif-medium"
                     style="@style/TextAppearance.App.Medium"/>
@@ -239,7 +239,7 @@
                 android:id="@+id/tvVersion"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="11sp"
+                android:textSize="@dimen/text_11sp"
                 android:textColor="@color/version_light"
                 android:fontFamily="monospace"
                 android:letterSpacing="0.15"
@@ -249,3 +249,4 @@
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

@@ -256,4 +256,116 @@
     <string name="account_logout_confirm">\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c</string>
     <string name="account_footer_institute">\u0645\u0641\u0642\u0648\u062f\u0627\u062a \u0645\u0639\u0647\u062f \u0645\u0635\u0631 \u0627\u0644\u0639\u0627\u0644\u064a \u0644\u0644\u062a\u062c\u0627\u0631\u0629 \u0648\u0627\u0644\u062d\u0627\u0633\u0628\u0627\u062a</string>
     <string name="account_version_prefix">\u0627\u0644\u0625\u0635\u062f\u0627\u0631 %1$s</string>
+    <string name="item_review_status_pending">قيد المراجعة</string>
+    <string name="item_review_status_approved">مقبول</string>
+    <string name="item_review_status_rejected">مرفوض</string>
+    <string name="item_review_status_delivered">تم التسليم</string>
+    <string name="admin_title">لوحة التحكم</string>
+    <string name="admin_tab_dashboard">لوحة التحكم</string>
+    <string name="admin_tab_reports">البلاغات</string>
+    <string name="admin_tab_items">الأغراض</string>
+    <string name="admin_filter_all">الكل</string>
+    <string name="admin_filter_label">الحالة</string>
+    <string name="admin_refresh">تحديث</string>
+    <string name="admin_loading">جارٍ التحميل...</string>
+    <string name="admin_empty">لا توجد بيانات لعرضها</string>
+    <string name="admin_reports_empty_title">لا توجد بلاغات</string>
+    <string name="admin_reports_empty_subtitle">لم يتم العثور على بلاغات مطابقة للبحث أو الحالة المختارة.</string>
+    <string name="admin_items_empty_title">لا توجد أغراض</string>
+    <string name="admin_items_empty_subtitle">لم يتم العثور على أغراض مطابقة للبحث أو الحالة المختارة.</string>
+    <string name="admin_prev">السابق</string>
+    <string name="admin_next">التالي</string>
+    <string name="admin_page_format">صفحة %1$s</string>
+    <string name="admin_report_search_hint">ابحث باسم المُبلّغ أو الغرض...</string>
+    <string name="admin_item_search_hint">ابحث باسم الغرض أو المكان...</string>
+    <string name="admin_report_reporter_label">المُبلّغ</string>
+    <string name="admin_report_type_label">نوع البلاغ</string>
+    <string name="admin_report_item_label">الغرض</string>
+    <string name="admin_report_notes_label">ملاحظات البلاغ</string>
+    <string name="admin_report_created_label">تاريخ البلاغ</string>
+    <string name="admin_report_reviewed_label">تاريخ المراجعة</string>
+    <string name="admin_report_type_lost">بلاغ فقدان</string>
+    <string name="admin_report_type_found">بلاغ عثور</string>
+    <string name="admin_report_type_other">بلاغ</string>
+    <string name="admin_dashboard_section_title">نظرة عامة</string>
+    <string name="admin_stat_users">إجمالي المستخدمين: %1$s</string>
+    <string name="admin_stat_reports">إجمالي البلاغات: %1$s</string>
+    <string name="admin_stat_pending_reports">بلاغات قيد المراجعة: %1$s</string>
+    <string name="admin_stat_approved_reports">بلاغات مقبولة: %1$s</string>
+    <string name="admin_stat_rejected_reports">بلاغات مرفوضة: %1$s</string>
+    <string name="admin_stat_pending_items">أغراض قيد المراجعة: %1$s</string>
+    <string name="admin_stat_approved_items">أغراض مقبولة: %1$s</string>
+    <string name="admin_stat_rejected_items">أغراض مرفوضة: %1$s</string>
+    <string name="admin_stat_delivered_items">أغراض تم تسليمها: %1$s</string>
+    <string name="admin_stat_total_items">إجمالي الأغراض: %1$s</string>
+    <string name="admin_retry">إعادة المحاولة</string>
+    <string name="admin_report_details_title">تفاصيل البلاغ</string>
+    <string name="admin_approve">اعتماد</string>
+    <string name="admin_reject">رفض</string>
+    <string name="admin_deliver">تسليم الغرض</string>
+    <string name="admin_reject_reason_label">سبب الرفض</string>
+    <string name="admin_reject_reason_hint">اكتب سبب الرفض</string>
+    <string name="admin_reject_reason_required">يرجى كتابة سبب الرفض</string>
+    <string name="admin_action_error">تعذر تنفيذ الطلب. حاول مرة أخرى</string>
+    <string name="admin_item_edit">تعديل</string>
+    <string name="admin_item_delete">حذف</string>
+    <string name="admin_delete_title">تأكيد الحذف</string>
+    <string name="admin_delete_message">هل تريد حذف هذا الغرض نهائيًا؟</string>
+    <string name="admin_delete_confirm">حذف</string>
+    <string name="admin_delete_success">تم حذف الغرض بنجاح</string>
+    <string name="admin_edit_title">تعديل الغرض</string>
+    <string name="admin_edit_save">حفظ التعديلات</string>
+    <string name="admin_saving">جارٍ الحفظ...</string>
+    <string name="admin_edit_success">تم حفظ التعديلات بنجاح</string>
+    <string name="admin_category_prompt">اختر فئة الغرض...</string>
+    <string name="admin_lookup_error">تعذر تحميل التصنيفات والأماكن</string>
+    <string name="admin_details_category_label">التصنيف</string>
+    <string name="admin_details_location_label">مكان العثور</string>
+    <string name="admin_details_date_label">تاريخ العثور</string>
+    <string name="admin_details_description_label">وصف الغرض</string>
+    <string name="admin_details_contact_label">بيانات التواصل</string>
+    <string name="admin_details_reporter_name">اسم المُبلّغ</string>
+    <string name="admin_item_owner_label">المالك</string>
+    <string name="admin_details_email">البريد الإلكتروني</string>
+    <string name="admin_details_phone">رقم الهاتف</string>
+    <string name="admin_details_notes">ملاحظات البلاغ</string>
+    <string name="admin_details_reason_label">سبب الرفض</string>
+    <string name="admin_details_not_available">غير متوفر</string>
+    <string name="admin_delivery_title">التحقق من ملكية الغرض</string>
+    <string name="admin_delivery_claimant_name">اسم المستلم</string>
+    <string name="admin_delivery_claimant_name_hint">الاسم الكامل للمستلم</string>
+    <string name="admin_delivery_university_id">الرقم الجامعي</string>
+    <string name="admin_delivery_university_id_hint">الرقم الجامعي للمستلم</string>
+    <string name="admin_delivery_note">ملاحظة (اختياري)</string>
+    <string name="admin_delivery_note_hint">أي ملاحظات عن عملية التسليم</string>
+    <string name="admin_delivery_confirm">تأكيد التسليم</string>
+    <string name="admin_delivery_name_required">يرجى إدخال اسم المستلم</string>
+    <string name="admin_delivery_id_required">يرجى إدخال الرقم الجامعي</string>
+    <string name="admin_delivery_success">تم تسليم الغرض بنجاح</string>
+    <string name="admin_delivered_at_label">تاريخ التسليم</string>
+    <string name="admin_delivery_claimant_label">اسم المستلم</string>
+    <string name="admin_delivery_id_label">الرقم الجامعي للمستلم</string>
+    <string name="admin_not_admin">هذا الحساب غير مخول للوحة التحكم</string>
+    <string name="admin_session_expired">انتهت الجلسة. يرجى تسجيل الدخول من جديد</string>
+    <string name="admin_approve_success">تم اعتماد البلاغ بنجاح</string>
+    <string name="admin_reject_success">تم رفض البلاغ بنجاح</string>
+    <string name="admin_delete_confirm_message">هل تريد حذف «%1$s» نهائيًا؟</string>
+    <string name="admin_edit_title_hint">عنوان الغرض</string>
+    <string name="admin_edit_description_hint">وصف الغرض</string>
+    <string name="admin_edit_category_hint">فئة الغرض</string>
+    <string name="admin_edit_location_hint">مكان العثور</string>
+    <string name="admin_edit_finder_name_hint">اسم المالك / المُبلّغ</string>
+    <string name="admin_edit_phone_hint">رقم الهاتف</string>
+    <string-array name="admin_status_filter_entries">
+        <item>الكل</item>
+        <item>قيد المراجعة</item>
+        <item>مقبول</item>
+        <item>مرفوض</item>
+    </string-array>
+    <string-array name="admin_status_filter_values">
+        <item>all</item>
+        <item>pending</item>
+        <item>approved</item>
+        <item>rejected</item>
+    </string-array>
 </resources>

@@ -34,7 +34,8 @@ data class UserDto(
     val fullName: String = "",
     val email: String = "",
     val phoneNumber: String = "",
-    val createdAt: String = ""
+    val createdAt: String = "",
+    val role: String = "student"
 )
 
 @Serializable
@@ -42,6 +43,11 @@ data class AuthResponseDto(
     val token: String = "",
     val expiresAt: String = "",
     val user: UserDto = UserDto()
+)
+
+@Serializable
+data class SessionDataDto(
+    val authenticated: Boolean = false
 )
 
 @Serializable

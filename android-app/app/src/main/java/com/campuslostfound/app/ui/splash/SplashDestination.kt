@@ -3,4 +3,6 @@
 sealed interface SplashDestination {
     data object SignUp : SplashDestination
     data object Home : SplashDestination
+    data object Admin : SplashDestination
+    data object Retry : SplashDestination
 }

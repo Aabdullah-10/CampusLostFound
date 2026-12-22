@@ -5,6 +5,8 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
@@ -128,13 +130,53 @@ class AuthApi(private val baseUrl: String) {
         }
     }
 
+    suspend fun validateSession(token: String): Result<Boolean> {
+        return try {
+            val response: HttpResponse = client.get("${baseUrl.trimEnd('/')}/auth/session") {
+                header("Authorization", "Bearer $token")
+            }
+            val raw = response.bodyAsText()
+            if (response.status.isSuccess()) {
+                val parsed = json.decodeFromString(ApiEnvelope.serializer(SessionDataDto.serializer()), raw)
+                val authenticated = parsed.success && parsed.data?.authenticated == true
+                if (authenticated) Result.success(true)
+                else Result.failure(ApiException(parsed.message.ifBlank { defaultErrorMessage() }, response.status.value))
+            } else {
+                Result.failure(ApiException(extractMessage(raw), response.status.value, extractField(raw)))
+            }
+        } catch (e: Exception) {
+            Log.e("AuthApi", "validateSession failed: ${e::class.java.name}: ${e.message}", e)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun logout(token: String): Result<Unit> {
+        return try {
+            val response: HttpResponse = client.post("${baseUrl.trimEnd('/')}/auth/logout") {
+                header("Authorization", "Bearer $token")
+            }
+            val raw = response.bodyAsText()
+            if (response.status.isSuccess()) {
+                val parsed = json.decodeFromString(ApiEnvelope.serializer(kotlinx.serialization.serializer<Unit?>()), raw)
+                if (parsed.success) Result.success(Unit)
+                else Result.failure(ApiException(parsed.message.ifBlank { defaultErrorMessage() }, response.status.value))
+            } else {
+                Result.failure(ApiException(extractMessage(raw), response.status.value, extractField(raw)))
+            }
+        } catch (e: Exception) {
+            Log.e("AuthApi", "logout failed: ${e::class.java.name}: ${e.message}", e)
+            Result.failure(e)
+        }
+    }
+
+    private fun defaultErrorMessage(): String = "حدث خطأ غير متوقع. يرجى المحاولة لاحقًا"
+
     private fun extractMessage(raw: String): String {
         return try {
             val obj = json.parseToJsonElement(raw).jsonObject
-            obj["message"]?.jsonPrimitive?.content?.takeIf { it.isNotBlank() }
-                ?: "حدث خطأ غير متوقع. يرجى المحاولة لاحقًا"
+            obj["message"]?.jsonPrimitive?.content?.takeIf { it.isNotBlank() } ?: defaultErrorMessage()
         } catch (_: Exception) {
-            "حدث خطأ غير متوقع. يرجى المحاولة لاحقًا"
+            defaultErrorMessage()
         }
     }
 

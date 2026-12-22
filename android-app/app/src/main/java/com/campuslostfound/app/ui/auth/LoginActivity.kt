@@ -20,7 +20,7 @@ import com.campuslostfound.app.data.remote.AuthApi
 import com.campuslostfound.app.databinding.ActivityLoginBinding
 import com.campuslostfound.app.repository.AuthRepository
 import com.campuslostfound.app.repository.SessionRepository
-import com.campuslostfound.app.ui.home.HomeActivity
+import com.campuslostfound.app.ui.common.navigateAfterAuthentication
 import com.campuslostfound.app.ui.signup.SignUpActivity
 import kotlinx.coroutines.launch
 import java.io.IOException
@@ -126,13 +126,11 @@ class LoginActivity : AppCompatActivity() {
                 }
                 runCatching {
                     sessionRepository.saveToken(token)
-                    sessionRepository.saveUser(auth.user.fullName, auth.user.email, auth.user.phoneNumber)
+                    sessionRepository.saveUser(auth.user.fullName, auth.user.email, auth.user.phoneNumber, auth.user.role)
                 }
                     .onSuccess {
                         setLoading(false)
-                        val intent = Intent(this@LoginActivity, HomeActivity::class.java)
-                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                        startActivity(intent)
+                        navigateAfterAuthentication(this@LoginActivity, auth.user.role)
                     }
                     .onFailure {
                         setLoading(false)

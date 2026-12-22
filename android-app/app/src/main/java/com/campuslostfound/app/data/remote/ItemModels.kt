@@ -45,7 +45,10 @@ data class ItemDto(
     val publishedAt: String? = null,
     val publicationStatus: String? = null,
     val ownerName: String? = null,
-    val ownerId: Long = 0
+    val ownerId: Long = 0,
+    val reviewStatus: String? = null,
+    val rejectReason: String? = null,
+    val deliveredAt: String? = null
 )
 
 @Serializable

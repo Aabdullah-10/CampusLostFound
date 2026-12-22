@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:layoutDirection="rtl"
+    tools:context=".ui.auth.LoginActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contentRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingEnd="@dimen/screen_horizontal_padding"
+        android:paddingTop="@dimen/screen_vertical_padding"
+        android:paddingBottom="@dimen/screen_vertical_padding">
+
+        <LinearLayout
+            android:id="@+id/headerRow"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical|start"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="@dimen/icon_24"
+                android:layout_height="@dimen/icon_24"
+                android:layout_marginStart="@dimen/spacing_8dp"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ic_arrow_right" />
+
+            <TextView
+                android:id="@+id/tvLoginTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_title"
+                android:textColor="@color/text_title"
+                android:textSize="@dimen/text_20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/badgeUniversity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_24dp"
+            android:background="@drawable/bg_badge_lavender"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/spacing_12dp"
+            android:paddingTop="@dimen/spacing_8dp"
+            android:paddingEnd="@dimen/spacing_12dp"
+            android:paddingBottom="@dimen/spacing_8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/headerRow">
+
+            <ImageView
+                android:layout_width="@dimen/icon_18"
+                android:layout_height="@dimen/icon_18"
+                android:layout_marginEnd="@dimen/spacing_8dp"
+                android:contentDescription="@string/cd_shield"
+                android:src="@drawable/ic_graduation_cap"
+                app:tint="@color/navy_dark" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/signup_university_badge"
+                android:textColor="@color/navy_dark"
+                android:textSize="@dimen/text_12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvWelcome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_24dp"
+            android:text="@string/login_title"
+            android:textColor="@color/text_title"
+            android:textSize="@dimen/text_28sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/badgeUniversity" />
+
+        <TextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8dp"
+            android:gravity="center"
+            android:text="@string/login_subtitle"
+            android:textColor="@color/text_body"
+            android:textSize="@dimen/text_13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvWelcome" />
+
+        <TextView
+            android:id="@+id/labelIdentifier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_24dp"
+            android:text="@string/login_identifier_label"
+            android:textColor="@color/text_title"
+            android:textSize="@dimen/text_14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSubtitle" />
+
+        <LinearLayout
+            android:id="@+id/fieldIdentifier"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="@dimen/field_height"
+            android:layout_marginTop="@dimen/spacing_8dp"
+            android:background="@drawable/bg_input_pill"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/spacing_16dp"
+            android:paddingEnd="@dimen/spacing_16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelIdentifier">
+
+            <ImageView
+                android:layout_width="@dimen/icon_20"
+                android:layout_height="@dimen/icon_20"
+                android:contentDescription="@string/login_identifier_label"
+                android:src="@drawable/ic_email" />
+
+            <EditText
+                android:id="@+id/etIdentifier"
+                android:layout_width="@dimen/spacing_0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/spacing_10dp"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="@string/login_identifier_hint"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:padding="@dimen/spacing_0dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text_title"
+                android:textColorHint="@color/version_gray"
+                android:textDirection="ltr"
+                android:textSize="@dimen/text_14sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvIdentifierError"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_4dp"
+            android:textColor="@color/required_red"
+            android:textSize="@dimen/text_12sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/fieldIdentifier" />
+
+        <TextView
+            android:id="@+id/labelPassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_12dp"
+            android:text="@string/login_password_label"
+            android:textColor="@color/text_title"
+            android:textSize="@dimen/text_14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvIdentifierError" />
+
+        <LinearLayout
+            android:id="@+id/fieldPassword"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="@dimen/field_height"
+            android:layout_marginTop="@dimen/spacing_8dp"
+            android:background="@drawable/bg_input_pill"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/spacing_16dp"
+            android:paddingEnd="@dimen/spacing_16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/labelPassword">
+
+            <ImageView
+                android:layout_width="@dimen/icon_20"
+                android:layout_height="@dimen/icon_20"
+                android:contentDescription="@string/login_password_label"
+                android:src="@drawable/ic_lock" />
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="@dimen/spacing_0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/spacing_10dp"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="@string/login_password_hint"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:padding="@dimen/spacing_0dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text_title"
+                android:textColorHint="@color/version_gray"
+                android:textDirection="locale"
+                android:textSize="@dimen/text_14sp" />
+
+            <ImageView
+                android:id="@+id/ivTogglePassword"
+                android:layout_width="@dimen/icon_24"
+                android:layout_height="@dimen/icon_24"
+                android:layout_marginStart="@dimen/spacing_8dp"
+                android:contentDescription="@string/cd_toggle_password"
+                android:src="@drawable/ic_visibility_off" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvPasswordError"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_4dp"
+            android:textColor="@color/required_red"
+            android:textSize="@dimen/text_12sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/fieldPassword" />
+
+        <LinearLayout
+            android:id="@+id/rowRememberForgot"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8dp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvPasswordError">
+
+            <CheckBox
+                android:id="@+id/cbRememberDevice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:buttonTint="@color/navy_dark"
+                app:buttonIconTint="@color/white"
+                android:layoutDirection="rtl"
+                android:minHeight="@dimen/touch_target_min"
+                android:paddingEnd="@dimen/spacing_4dp"
+                android:text="@string/login_remember_device"
+                android:textColor="@color/text_body"
+                android:textSize="@dimen/text_13sp" />
+
+            <View
+                android:layout_width="@dimen/spacing_0dp"
+                android:layout_height="@dimen/spacing_0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/touch_target_min"
+                android:paddingStart="@dimen/spacing_4dp"
+                android:paddingEnd="@dimen/spacing_4dp"
+                android:text="@string/login_forgot_password"
+                android:textColor="@color/navy_dark"
+                android:textSize="@dimen/text_13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/btnLogin"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_20dp"
+            android:background="@drawable/bg_button_navy_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/rowRememberForgot">
+
+            <LinearLayout
+                android:id="@+id/btnLoginContent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ivLoginArrow"
+                    android:layout_width="@dimen/icon_20"
+                    android:layout_height="@dimen/icon_20"
+                    android:layout_marginEnd="@dimen/spacing_8dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_arrow_left_white" />
+
+                <TextView
+                    android:id="@+id/tvLoginButtonLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_button"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/progressLogin"
+                android:layout_width="@dimen/icon_24"
+                android:layout_height="@dimen/icon_24"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/white"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/signupRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_20dp"
+            android:gravity="center"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnLogin">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/login_no_account"
+                android:textColor="@color/text_body"
+                android:textSize="@dimen/text_13sp" />
+
+            <TextView
+                android:id="@+id/tvGoToSignUp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_6dp"
+                android:text="@string/login_go_signup"
+                android:textColor="@color/navy_dark"
+                android:textSize="@dimen/text_13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
+
+

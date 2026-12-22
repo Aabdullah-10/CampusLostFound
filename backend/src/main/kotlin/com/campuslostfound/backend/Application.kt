@@ -1,13 +1,15 @@
-package com.campuslostfound.backend
+﻿package com.campuslostfound.backend
 
 import com.campuslostfound.backend.database.DatabaseFactory
 import com.campuslostfound.backend.database.DatabaseSchema
 import com.campuslostfound.backend.plugins.configureRouting
 import com.campuslostfound.backend.plugins.configureSerialization
+import com.campuslostfound.backend.repositories.AdminRepository
 import com.campuslostfound.backend.repositories.ItemRepository
 import com.campuslostfound.backend.repositories.PasswordResetTokenRepository
 import com.campuslostfound.backend.repositories.SessionRepository
 import com.campuslostfound.backend.repositories.UserRepository
+import com.campuslostfound.backend.services.AdminService
 import com.campuslostfound.backend.services.AuthService
 import com.campuslostfound.backend.services.ImageStorageService
 import com.campuslostfound.backend.services.ItemService
@@ -63,7 +65,8 @@ fun Application.module() {
         resetTokenTtlMinutes = resetTtlMinutes
     )
     val itemService = ItemService(ItemRepository(), imageStorageService)
+    val adminService = AdminService(AdminRepository())
 
     configureSerialization()
-    configureRouting(authService, sessionService, itemService, imageStorageService)
+    configureRouting(authService, sessionService, itemService, imageStorageService, adminService, userRepository)
 }

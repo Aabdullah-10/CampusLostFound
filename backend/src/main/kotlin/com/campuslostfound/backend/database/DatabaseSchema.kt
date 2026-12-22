@@ -1,6 +1,8 @@
 package com.campuslostfound.backend.database
 
 import java.sql.Connection
+import org.mindrot.jbcrypt.BCrypt
+
 
 object DatabaseSchema {
     fun init(connectionProvider: () -> Connection) {
@@ -16,6 +18,7 @@ object DatabaseSchema {
                             Email NVARCHAR(255) NOT NULL,
                             PhoneNumber NVARCHAR(20) NOT NULL,
                             PasswordHash NVARCHAR(255) NOT NULL,
+                            Role NVARCHAR(20) NOT NULL CONSTRAINT DF_Users_Role DEFAULT N'student',
                             CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT SYSUTCDATETIME()
                         );
                     END
@@ -42,6 +45,34 @@ object DatabaseSchema {
 
                 statement.executeUpdate(
                     """
+                    IF COL_LENGTH('dbo.Users', 'Role') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.Users ADD Role NVARCHAR(20) NOT NULL CONSTRAINT DF_Users_Role DEFAULT N'student' WITH VALUES;
+                    END
+                    """.trimIndent()
+                )
+
+                val adminPasswordHash = BCrypt.hashpw("Admin@123", BCrypt.gensalt())
+                connection.prepareStatement(
+                    """
+                    IF NOT EXISTS (SELECT 1 FROM dbo.Users WHERE Email = ?)
+                       AND NOT EXISTS (SELECT 1 FROM dbo.Users WHERE PhoneNumber = ?)
+                    BEGIN
+                        INSERT INTO dbo.Users (FullName, Email, PhoneNumber, PasswordHash, Role)
+                        VALUES (N'مدير النظام', ?, ?, ?, N'admin');
+                    END
+                    """.trimIndent()
+                ).use { insertAdmin ->
+                    insertAdmin.setString(1, "admin@campuslostfound.local")
+                    insertAdmin.setString(2, "01000000000")
+                    insertAdmin.setString(3, "admin@campuslostfound.local")
+                    insertAdmin.setString(4, "01000000000")
+                    insertAdmin.setString(5, adminPasswordHash)
+                    insertAdmin.executeUpdate()
+                }
+
+                statement.executeUpdate(
+                    """
                     IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'LostItems' AND schema_id = SCHEMA_ID('dbo'))
                     BEGIN
                         CREATE TABLE dbo.LostItems (
@@ -58,6 +89,13 @@ object DatabaseSchema {
                             Phone NVARCHAR(20) NULL,
                             ShowPhone BIT NOT NULL CONSTRAINT DF_LostItems_ShowPhone DEFAULT 0,
                             Status NVARCHAR(30) NOT NULL CONSTRAINT DF_LostItems_Status DEFAULT N'OPEN',
+                            ReviewStatus NVARCHAR(20) NOT NULL CONSTRAINT DF_LostItems_ReviewStatus DEFAULT N'pending',
+                            RejectReason NVARCHAR(500) NULL,
+                            DeliveredAt DATETIME2(3) NULL,
+                            DeliveredByAdminId BIGINT NULL,
+                            DeliveryClaimantName NVARCHAR(120) NULL,
+                            DeliveryClaimantId NVARCHAR(100) NULL,
+                            DeliveryNote NVARCHAR(500) NULL,
                             CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_LostItems_CreatedAt DEFAULT SYSUTCDATETIME(),
                             CONSTRAINT FK_LostItems_Users FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId)
                         );
@@ -130,6 +168,86 @@ object DatabaseSchema {
 
                 statement.executeUpdate(
                     """
+                    IF COL_LENGTH('dbo.LostItems', 'ReviewStatus') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.LostItems ADD ReviewStatus NVARCHAR(20) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.LostItems', 'RejectReason') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.LostItems ADD RejectReason NVARCHAR(500) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.LostItems', 'DeliveredAt') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.LostItems ADD DeliveredAt DATETIME2(3) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.LostItems', 'DeliveredByAdminId') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.LostItems ADD DeliveredByAdminId BIGINT NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.LostItems', 'DeliveryClaimantName') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.LostItems ADD DeliveryClaimantName NVARCHAR(120) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.LostItems', 'DeliveryClaimantId') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.LostItems ADD DeliveryClaimantId NVARCHAR(100) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.LostItems', 'DeliveryNote') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.LostItems ADD DeliveryNote NVARCHAR(500) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.LostItems', 'ReviewStatus') IS NOT NULL
+                    BEGIN
+                        UPDATE dbo.LostItems SET ReviewStatus = N'approved' WHERE ReviewStatus IS NULL OR LTRIM(RTRIM(ReviewStatus)) = N'';
+                        IF NOT EXISTS (SELECT 1 FROM sys.default_constraints WHERE name = 'DF_LostItems_ReviewStatus' AND parent_object_id = OBJECT_ID('dbo.LostItems'))
+                        BEGIN
+                            ALTER TABLE dbo.LostItems ADD CONSTRAINT DF_LostItems_ReviewStatus DEFAULT N'pending' FOR ReviewStatus WITH VALUES;
+                        END
+                        IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('dbo.LostItems') AND name = 'ReviewStatus' AND is_nullable = 1)
+                        BEGIN
+                            ALTER TABLE dbo.LostItems ALTER COLUMN ReviewStatus NVARCHAR(20) NOT NULL;
+                        END
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
                     IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'FoundItems' AND schema_id = SCHEMA_ID('dbo'))
                     BEGIN
                         CREATE TABLE dbo.FoundItems (
@@ -146,6 +264,13 @@ object DatabaseSchema {
                             Phone NVARCHAR(20) NULL,
                             ShowPhone BIT NOT NULL CONSTRAINT DF_FoundItems_ShowPhone DEFAULT 0,
                             Status NVARCHAR(30) NOT NULL CONSTRAINT DF_FoundItems_Status DEFAULT N'OPEN',
+                            ReviewStatus NVARCHAR(20) NOT NULL CONSTRAINT DF_FoundItems_ReviewStatus DEFAULT N'pending',
+                            RejectReason NVARCHAR(500) NULL,
+                            DeliveredAt DATETIME2(3) NULL,
+                            DeliveredByAdminId BIGINT NULL,
+                            DeliveryClaimantName NVARCHAR(120) NULL,
+                            DeliveryClaimantId NVARCHAR(100) NULL,
+                            DeliveryNote NVARCHAR(500) NULL,
                             CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_FoundItems_CreatedAt DEFAULT SYSUTCDATETIME(),
                             CONSTRAINT FK_FoundItems_Users FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId)
                         );
@@ -218,6 +343,86 @@ object DatabaseSchema {
 
                 statement.executeUpdate(
                     """
+                    IF COL_LENGTH('dbo.FoundItems', 'ReviewStatus') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.FoundItems ADD ReviewStatus NVARCHAR(20) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.FoundItems', 'RejectReason') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.FoundItems ADD RejectReason NVARCHAR(500) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.FoundItems', 'DeliveredAt') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.FoundItems ADD DeliveredAt DATETIME2(3) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.FoundItems', 'DeliveredByAdminId') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.FoundItems ADD DeliveredByAdminId BIGINT NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.FoundItems', 'DeliveryClaimantName') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.FoundItems ADD DeliveryClaimantName NVARCHAR(120) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.FoundItems', 'DeliveryClaimantId') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.FoundItems ADD DeliveryClaimantId NVARCHAR(100) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.FoundItems', 'DeliveryNote') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.FoundItems ADD DeliveryNote NVARCHAR(500) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.FoundItems', 'ReviewStatus') IS NOT NULL
+                    BEGIN
+                        UPDATE dbo.FoundItems SET ReviewStatus = N'approved' WHERE ReviewStatus IS NULL OR LTRIM(RTRIM(ReviewStatus)) = N'';
+                        IF NOT EXISTS (SELECT 1 FROM sys.default_constraints WHERE name = 'DF_FoundItems_ReviewStatus' AND parent_object_id = OBJECT_ID('dbo.FoundItems'))
+                        BEGIN
+                            ALTER TABLE dbo.FoundItems ADD CONSTRAINT DF_FoundItems_ReviewStatus DEFAULT N'pending' FOR ReviewStatus WITH VALUES;
+                        END
+                        IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('dbo.FoundItems') AND name = 'ReviewStatus' AND is_nullable = 1)
+                        BEGIN
+                            ALTER TABLE dbo.FoundItems ALTER COLUMN ReviewStatus NVARCHAR(20) NOT NULL;
+                        END
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
                     IF COL_LENGTH('dbo.FoundItems', 'PublicationStatus') IS NULL
                     BEGIN
                         ALTER TABLE dbo.FoundItems ADD PublicationStatus NVARCHAR(20) NOT NULL CONSTRAINT DF_FoundItems_PublicationStatus DEFAULT N'PUBLISHED' WITH VALUES;
@@ -283,6 +488,10 @@ object DatabaseSchema {
                             ReportType NVARCHAR(30) NOT NULL,
                             Notes NVARCHAR(1000) NULL,
                             Status NVARCHAR(30) NOT NULL CONSTRAINT DF_Reports_Status DEFAULT N'OPEN',
+                            ReviewStatus NVARCHAR(20) NOT NULL CONSTRAINT DF_Reports_ReviewStatus DEFAULT N'pending',
+                            RejectReason NVARCHAR(500) NULL,
+                            ReviewedByAdminId BIGINT NULL,
+                            ReviewedAt DATETIME2(3) NULL,
                             CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_Reports_CreatedAt DEFAULT SYSUTCDATETIME(),
                             CONSTRAINT FK_Reports_Users FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId),
                             CONSTRAINT FK_Reports_LostItems FOREIGN KEY (LostItemId) REFERENCES dbo.LostItems(LostItemId),
@@ -297,6 +506,59 @@ object DatabaseSchema {
                     IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Reports_UserId' AND object_id = OBJECT_ID('dbo.Reports'))
                     BEGIN
                         CREATE INDEX IX_Reports_UserId ON dbo.Reports(UserId);
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.Reports', 'ReviewStatus') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.Reports ADD ReviewStatus NVARCHAR(20) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.Reports', 'RejectReason') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.Reports ADD RejectReason NVARCHAR(500) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.Reports', 'ReviewedByAdminId') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.Reports ADD ReviewedByAdminId BIGINT NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.Reports', 'ReviewedAt') IS NULL
+                    BEGIN
+                        ALTER TABLE dbo.Reports ADD ReviewedAt DATETIME2(3) NULL;
+                    END
+                    """.trimIndent()
+                )
+
+                statement.executeUpdate(
+                    """
+                    IF COL_LENGTH('dbo.Reports', 'ReviewStatus') IS NOT NULL
+                    BEGIN
+                        UPDATE dbo.Reports SET ReviewStatus = N'approved' WHERE ReviewStatus IS NULL OR LTRIM(RTRIM(ReviewStatus)) = N'';
+                        IF NOT EXISTS (SELECT 1 FROM sys.default_constraints WHERE name = 'DF_Reports_ReviewStatus' AND parent_object_id = OBJECT_ID('dbo.Reports'))
+                        BEGIN
+                            ALTER TABLE dbo.Reports ADD CONSTRAINT DF_Reports_ReviewStatus DEFAULT N'pending' FOR ReviewStatus WITH VALUES;
+                        END
+                        IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('dbo.Reports') AND name = 'ReviewStatus' AND is_nullable = 1)
+                        BEGIN
+                            ALTER TABLE dbo.Reports ALTER COLUMN ReviewStatus NVARCHAR(20) NOT NULL;
+                        END
                     END
                     """.trimIndent()
                 )

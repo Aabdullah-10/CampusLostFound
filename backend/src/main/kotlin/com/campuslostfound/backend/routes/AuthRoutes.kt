@@ -1,4 +1,4 @@
-package com.campuslostfound.backend.routes
+﻿package com.campuslostfound.backend.routes
 
 import com.campuslostfound.backend.models.ApiResponse
 import com.campuslostfound.backend.models.ForgotPasswordRequest
@@ -15,16 +15,50 @@ import com.campuslostfound.backend.services.ValidationException
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.header
 import io.ktor.server.request.receive
+import io.ktor.server.request.host
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.route
 import java.sql.SQLException
+import java.util.ArrayDeque
+import java.util.concurrent.ConcurrentHashMap
+
+private class RegisterRateLimiter(
+    private val maxAttempts: Int = 10,
+    private val windowMs: Long = 10 * 60 * 1000L
+) {
+    private val attempts = ConcurrentHashMap<String, ArrayDeque<Long>>()
+
+    @Synchronized
+    fun allow(key: String, nowMs: Long = System.currentTimeMillis()): Boolean {
+        val queue = attempts.getOrPut(key) { ArrayDeque() }
+        while (queue.isNotEmpty() && nowMs - queue.first() > windowMs) {
+            queue.removeFirst()
+        }
+        if (queue.size >= maxAttempts) {
+            return false
+        }
+        queue.addLast(nowMs)
+        return true
+    }
+}
+
+private val registerRateLimiter = RegisterRateLimiter()
 
 fun Route.authRoutes(authService: AuthService, sessionService: SessionService) {
     route("/auth") {
         post("/register") {
+            val ip = call.request.header("X-Forwarded-For")?.substringBefore(",")?.trim()?.ifBlank { null }
+                ?: call.request.host()
+            if (!registerRateLimiter.allow(ip)) {
+                call.respond(
+                    HttpStatusCode.TooManyRequests,
+                    ApiResponse<Unit>(success = false, message = "محاولات كثيرة. حاول مرة أخرى لاحقًا")
+                )
+                return@post
+            }
             val request = try {
                 call.receive<RegisterRequest>()
             } catch (_: Exception) {

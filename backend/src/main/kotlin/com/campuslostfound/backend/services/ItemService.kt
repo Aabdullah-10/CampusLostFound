@@ -52,6 +52,8 @@ class ItemService(
         if (normalizedStatus != null && normalizedStatus !in setOf("PUBLISHED", "DRAFT")) {
             throw ItemValidationException("???? ????? ??? ?????")
         }
+        val reviewStatus = if (ownerId != null && ownerId == requesterUserId) null else "approved"
+        val excludeDelivered = reviewStatus == "approved"
         val (items, total) = itemRepository.findAll(
             type = normalizedType,
             query = normalizedQuery,
@@ -61,7 +63,9 @@ class ItemService(
             requesterUserId = requesterUserId,
             limit = resolvedLimit,
             offset = resolvedOffset,
-            publicationStatus = normalizedStatus
+            publicationStatus = normalizedStatus,
+            reviewStatus = reviewStatus,
+            excludeDelivered = excludeDelivered
         )
         return ItemFeedDto(items = items, total = total, limit = resolvedLimit, offset = resolvedOffset)
     }

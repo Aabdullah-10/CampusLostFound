@@ -47,7 +47,10 @@ data class ItemDto(
     val updatedAt: String? = null,
     val publishedAt: String? = null,
     val publicationStatus: String? = null,
-    val ownerName: String? = null
+    val ownerName: String? = null,
+    val reviewStatus: String? = null,
+    val rejectReason: String? = null,
+    val deliveredAt: String? = null
 )
 
 @OptIn(ExperimentalSerializationApi::class)

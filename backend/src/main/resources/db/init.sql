@@ -15,6 +15,7 @@ BEGIN
         Email NVARCHAR(255) NOT NULL,
         PhoneNumber NVARCHAR(20) NOT NULL,
         PasswordHash NVARCHAR(255) NOT NULL,
+        Role NVARCHAR(20) NOT NULL CONSTRAINT DF_Users_Role DEFAULT N'student',
         CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT SYSUTCDATETIME()
     );
 END
@@ -42,6 +43,13 @@ BEGIN
         Location NVARCHAR(200) NULL,
         LostDate DATETIME2(3) NULL,
         Status NVARCHAR(30) NOT NULL CONSTRAINT DF_LostItems_Status DEFAULT N'OPEN',
+        ReviewStatus NVARCHAR(20) NOT NULL CONSTRAINT DF_LostItems_ReviewStatus DEFAULT N'pending',
+        RejectReason NVARCHAR(500) NULL,
+        DeliveredAt DATETIME2(3) NULL,
+        DeliveredByAdminId BIGINT NULL,
+        DeliveryClaimantName NVARCHAR(120) NULL,
+        DeliveryClaimantId NVARCHAR(100) NULL,
+        DeliveryNote NVARCHAR(500) NULL,
         CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_LostItems_CreatedAt DEFAULT SYSUTCDATETIME(),
         CONSTRAINT FK_LostItems_Users FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId)
     );
@@ -64,6 +72,13 @@ BEGIN
         Location NVARCHAR(200) NULL,
         FoundDate DATETIME2(3) NULL,
         Status NVARCHAR(30) NOT NULL CONSTRAINT DF_FoundItems_Status DEFAULT N'OPEN',
+        ReviewStatus NVARCHAR(20) NOT NULL CONSTRAINT DF_FoundItems_ReviewStatus DEFAULT N'pending',
+        RejectReason NVARCHAR(500) NULL,
+        DeliveredAt DATETIME2(3) NULL,
+        DeliveredByAdminId BIGINT NULL,
+        DeliveryClaimantName NVARCHAR(120) NULL,
+        DeliveryClaimantId NVARCHAR(100) NULL,
+        DeliveryNote NVARCHAR(500) NULL,
         CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_FoundItems_CreatedAt DEFAULT SYSUTCDATETIME(),
         CONSTRAINT FK_FoundItems_Users FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId)
     );
@@ -86,6 +101,10 @@ BEGIN
         ReportType NVARCHAR(30) NOT NULL,
         Notes NVARCHAR(1000) NULL,
         Status NVARCHAR(30) NOT NULL CONSTRAINT DF_Reports_Status DEFAULT N'OPEN',
+        ReviewStatus NVARCHAR(20) NOT NULL CONSTRAINT DF_Reports_ReviewStatus DEFAULT N'pending',
+        RejectReason NVARCHAR(500) NULL,
+        ReviewedByAdminId BIGINT NULL,
+        ReviewedAt DATETIME2(3) NULL,
         CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_Reports_CreatedAt DEFAULT SYSUTCDATETIME(),
         CONSTRAINT FK_Reports_Users FOREIGN KEY (UserId) REFERENCES dbo.Users(UserId),
         CONSTRAINT FK_Reports_LostItems FOREIGN KEY (LostItemId) REFERENCES dbo.LostItems(LostItemId),

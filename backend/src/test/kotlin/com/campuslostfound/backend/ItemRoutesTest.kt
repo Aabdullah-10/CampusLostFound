@@ -1,11 +1,13 @@
-package com.campuslostfound.backend
+﻿package com.campuslostfound.backend
 
 import com.campuslostfound.backend.models.ItemDto
 import com.campuslostfound.backend.plugins.configureRouting
+import com.campuslostfound.backend.repositories.AdminRepository
 import com.campuslostfound.backend.repositories.ItemRepository
 import com.campuslostfound.backend.repositories.PasswordResetTokenRepository
 import com.campuslostfound.backend.repositories.SessionRepository
 import com.campuslostfound.backend.repositories.UserRepository
+import com.campuslostfound.backend.services.AdminService
 import com.campuslostfound.backend.services.AuthService
 import com.campuslostfound.backend.services.ImageStorageService
 import com.campuslostfound.backend.services.ItemService
@@ -256,7 +258,7 @@ class ItemRoutesTest {
                 resetBaseUrl = "http://localhost/reset-password",
                 resetTokenTtlMinutes = 15
             )
-            configureRouting(authService, sessionService, ItemService(repo, imageStorage), imageStorage)
+            configureRouting(authService, sessionService, ItemService(repo, imageStorage), imageStorage, AdminService(AdminRepository()), UserRepository())
         }
         block(TestCtx(sessions, imageStorage))
     }
@@ -300,7 +302,7 @@ class ItemRoutesTest {
         private var nextId = 1L
         private val storedOwners = mutableMapOf<String, Long>()
 
-        override fun findAll(
+                override fun findAll(
             type: String?,
             query: String?,
             location: String?,
@@ -309,13 +311,17 @@ class ItemRoutesTest {
             requesterUserId: Long?,
             limit: Int,
             offset: Int,
-            publicationStatus: String?
+            publicationStatus: String?,
+            reviewStatus: String?,
+            excludeDelivered: Boolean
         ): Pair<List<ItemDto>, Int> {
             var list = items.values.toList()
             if (!type.isNullOrBlank() && type != "all") list = list.filter { it.type == type }
             if (!category.isNullOrBlank()) list = list.filter { it.category == category }
             if (ownerId != null) list = list.filter { storedOwners[it.id] == ownerId }
             if (!publicationStatus.isNullOrBlank()) list = list.filter { it.publicationStatus == publicationStatus }
+            if (!reviewStatus.isNullOrBlank()) list = list.filter { it.reviewStatus == reviewStatus }
+            if (excludeDelivered) list = list.filter { it.deliveredAt == null }
             val total = list.size
             val page = list.drop(offset).take(limit).map { it.withViewer(requesterUserId) }
             return page to total

@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_bg"
+    android:layoutDirection="rtl"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:layoutDirection="rtl"
+        android:minHeight="@dimen/spacing_56dp"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingEnd="@dimen/screen_horizontal_padding">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/touch_target_min"
+            android:layout_height="@dimen/touch_target_min"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/cd_back"
+            android:padding="@dimen/spacing_4dp"
+            android:scaleType="center"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/primary_navy" />
+
+        <TextView
+            android:id="@+id/tvTopTitle"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="@dimen/spacing_8dp"
+            android:paddingEnd="@dimen/spacing_8dp"
+            android:text="@string/claim_title"
+            android:textColor="@color/primary_navy"
+            android:textSize="@dimen/text_18sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="@dimen/touch_target_min"
+            android:layout_height="@dimen/touch_target_min" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/spacing_0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/contentColumn"
+                android:layout_width="@dimen/spacing_0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/screen_horizontal_padding"
+                android:paddingTop="@dimen/spacing_16dp"
+                android:paddingEnd="@dimen/screen_horizontal_padding"
+                android:paddingBottom="@dimen/spacing_16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="@dimen/content_max_width">
+
+                <LinearLayout
+                    android:id="@+id/cardSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_white"
+                    android:gravity="center_vertical"
+                    android:layoutDirection="rtl"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_12dp">
+
+                    <ImageView
+                        android:id="@+id/ivItemThumb"
+                        android:layout_width="@dimen/thumbnail_size"
+                        android:layout_height="@dimen/thumbnail_size"
+                        android:background="@drawable/bg_item_card"
+                        android:clipToOutline="true"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/bg_image_placeholder" />
+
+                    <LinearLayout
+                        android:layout_width="@dimen/spacing_0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvItemTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:textColor="@color/primary_navy"
+                            android:textSize="@dimen/text_15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvItemLocation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_4dp"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:textColor="@color/helper_text"
+                            android:textSize="@dimen/text_12sp" />
+
+                        <LinearLayout
+                            android:id="@+id/statusPill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_8dp"
+                            android:background="@drawable/bg_details_pill"
+                            android:gravity="center_vertical"
+                            android:layoutDirection="rtl"
+                            android:minHeight="@dimen/spacing_32dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="@dimen/spacing_10dp"
+                            android:paddingTop="@dimen/spacing_6dp"
+                            android:paddingEnd="@dimen/spacing_10dp"
+                            android:paddingBottom="@dimen/spacing_6dp">
+
+                            <View
+                                android:layout_width="@dimen/spacing_6dp"
+                                android:layout_height="@dimen/spacing_6dp"
+                                android:background="@drawable/bg_circle_navy" />
+
+                            <TextView
+                                android:id="@+id/tvStatusPill"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/spacing_6dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="@color/primary_navy"
+                                android:textSize="@dimen/text_12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardSteps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_16dp"
+                    android:background="@drawable/bg_card_white"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/claim_steps_title"
+                        android:textColor="@color/primary_navy"
+                        android:textSize="@dimen/text_15sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_16dp"
+                        android:gravity="top"
+                        android:layoutDirection="rtl"
+                        android:minHeight="@dimen/spacing_40dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvStepNumber1"
+                            android:layout_width="@dimen/spacing_28dp"
+                            android:layout_height="@dimen/spacing_28dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStep1"
+                            android:layout_width="@dimen/spacing_0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_12dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/field_text"
+                            android:textSize="@dimen/text_14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_12dp"
+                        android:gravity="top"
+                        android:layoutDirection="rtl"
+                        android:minHeight="@dimen/spacing_40dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvStepNumber2"
+                            android:layout_width="@dimen/spacing_28dp"
+                            android:layout_height="@dimen/spacing_28dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStep2"
+                            android:layout_width="@dimen/spacing_0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_12dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/field_text"
+                            android:textSize="@dimen/text_14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_12dp"
+                        android:gravity="top"
+                        android:layoutDirection="rtl"
+                        android:minHeight="@dimen/spacing_40dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvStepNumber3"
+                            android:layout_width="@dimen/spacing_28dp"
+                            android:layout_height="@dimen/spacing_28dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStep3"
+                            android:layout_width="@dimen/spacing_0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_12dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/field_text"
+                            android:textSize="@dimen/text_14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_12dp"
+                        android:gravity="top"
+                        android:layoutDirection="rtl"
+                        android:minHeight="@dimen/spacing_40dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvStepNumber4"
+                            android:layout_width="@dimen/spacing_28dp"
+                            android:layout_height="@dimen/spacing_28dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvStep4"
+                            android:layout_width="@dimen/spacing_0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_12dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/field_text"
+                            android:textSize="@dimen/text_14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_16dp"
+                    android:background="@drawable/bg_warning_box"
+                    android:gravity="top"
+                    android:layoutDirection="rtl"
+                    android:minHeight="@dimen/touch_target_min"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_12dp">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_20"
+                        android:layout_height="@dimen/icon_20"
+                        android:layout_marginTop="@dimen/spacing_2dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_clock"
+                        app:tint="@color/warning_text" />
+
+                    <TextView
+                        android:id="@+id/tvWarning"
+                        android:layout_width="@dimen/spacing_0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_8dp"
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="@dimen/spacing_4dp"
+                        android:textColor="@color/warning_text"
+                        android:textSize="@dimen/text_13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardContact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_16dp"
+                    android:background="@drawable/bg_card_white"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_16dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/claim_contact_title"
+                        android:textColor="@color/primary_navy"
+                        android:textSize="@dimen/text_15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvContactName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_12dp"
+                        android:textColor="@color/field_text"
+                        android:textSize="@dimen/text_15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvContactPhone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_6dp"
+                        android:textColor="@color/primary_navy"
+                        android:textDirection="ltr"
+                        android:textSize="@dimen/text_18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/contactButtonsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_12dp"
+                        android:layoutDirection="rtl"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnCall"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_btn_primary"
+                            android:drawableStart="@drawable/ic_phone"
+                            android:drawablePadding="@dimen/spacing_8dp"
+                            android:drawableTint="@color/white"
+                            android:gravity="center"
+                            android:minHeight="@dimen/touch_target_min"
+                            android:paddingStart="@dimen/screen_horizontal_padding"
+                            android:paddingTop="@dimen/spacing_10dp"
+                            android:paddingEnd="@dimen/screen_horizontal_padding"
+                            android:paddingBottom="@dimen/spacing_10dp"
+                            android:stateListAnimator="@null"
+                            android:text="@string/claim_call"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_14sp"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnWhatsapp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_8dp"
+                            android:background="@drawable/bg_btn_secondary"
+                            android:drawableStart="@drawable/ic_whatsapp"
+                            android:drawablePadding="@dimen/spacing_8dp"
+                            android:drawableTint="@color/primary_navy"
+                            android:gravity="center"
+                            android:minHeight="@dimen/touch_target_min"
+                            android:paddingStart="@dimen/screen_horizontal_padding"
+                            android:paddingTop="@dimen/spacing_10dp"
+                            android:paddingEnd="@dimen/screen_horizontal_padding"
+                            android:paddingBottom="@dimen/spacing_10dp"
+                            android:stateListAnimator="@null"
+                            android:text="@string/claim_whatsapp"
+                            android:textAllCaps="false"
+                            android:textColor="@color/primary_navy"
+                            android:textSize="@dimen/text_14sp"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnCopyNumber"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_8dp"
+                            android:background="@drawable/bg_btn_secondary"
+                            android:drawableStart="@drawable/ic_copy"
+                            android:drawablePadding="@dimen/spacing_8dp"
+                            android:drawableTint="@color/primary_navy"
+                            android:gravity="center"
+                            android:minHeight="@dimen/touch_target_min"
+                            android:paddingStart="@dimen/screen_horizontal_padding"
+                            android:paddingTop="@dimen/spacing_10dp"
+                            android:paddingEnd="@dimen/screen_horizontal_padding"
+                            android:paddingBottom="@dimen/spacing_10dp"
+                            android:stateListAnimator="@null"
+                            android:text="@string/claim_copy_number"
+                            android:textAllCaps="false"
+                            android:textColor="@color/primary_navy"
+                            android:textSize="@dimen/text_14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvNoPhoneFallback"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_12dp"
+                        android:text="@string/claim_no_phone_fallback"
+                        android:textColor="@color/info_tip_text"
+                        android:textSize="@dimen/text_13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomActionBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_bar"
+        android:orientation="vertical">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bottomBarInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layoutDirection="rtl"
+            android:paddingStart="@dimen/screen_horizontal_padding"
+            android:paddingTop="@dimen/spacing_16dp"
+            android:paddingEnd="@dimen/screen_horizontal_padding"
+            android:paddingBottom="@dimen/spacing_16dp">
+
+            <LinearLayout
+                android:id="@+id/bottomBarContent"
+                android:layout_width="@dimen/spacing_0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="@dimen/content_max_width">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnBackToDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_btn_secondary"
+                    android:gravity="center"
+                    android:minHeight="@dimen/touch_target_min"
+                    android:paddingStart="@dimen/spacing_20dp"
+                    android:paddingTop="@dimen/spacing_10dp"
+                    android:paddingEnd="@dimen/spacing_20dp"
+                    android:paddingBottom="@dimen/spacing_10dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/claim_back_to_details"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary_navy"
+                    android:textSize="@dimen/text_14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</LinearLayout>
+
+

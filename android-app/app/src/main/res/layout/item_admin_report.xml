@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/reportCardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_12dp"
+    android:background="@drawable/bg_item_card"
+    android:clickable="true"
+    android:clipToOutline="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layoutDirection="rtl"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvReportItemTitle"
+            android:layout_width="@dimen/spacing_0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/field_text"
+            android:textSize="@dimen/text_16sp"
+            android:textStyle="bold"
+            tools:text="محفظة سوداء" />
+
+        <TextView
+            android:id="@+id/tvReportStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_8dp"
+            android:background="@drawable/bg_item_status_pending"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingStart="@dimen/spacing_10dp"
+            android:paddingTop="@dimen/spacing_6dp"
+            android:paddingEnd="@dimen/spacing_10dp"
+            android:paddingBottom="@dimen/spacing_6dp"
+            android:textColor="@color/status_pending_text"
+            android:textSize="@dimen/text_12sp"
+            android:textStyle="bold"
+            tools:text="قيد المراجعة" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvReportReporter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/text_body"
+        android:textSize="@dimen/text_13sp" />
+
+    <TextView
+        android:id="@+id/tvReportType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:textColor="@color/helper_text"
+        android:textSize="@dimen/text_13sp" />
+
+    <TextView
+        android:id="@+id/tvReportNotes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_8dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/helper_text"
+        android:textSize="@dimen/text_13sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvReportCreatedAt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_12dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/verified_blue"
+        android:textSize="@dimen/text_12sp" />
+
+    <TextView
+        android:id="@+id/tvReportReviewedAt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_4dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/helper_text"
+        android:textSize="@dimen/text_12sp"
+        android:visibility="gone" />
+</LinearLayout>

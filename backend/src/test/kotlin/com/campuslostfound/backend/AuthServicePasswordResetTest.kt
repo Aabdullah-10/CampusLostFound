@@ -1,4 +1,4 @@
-package com.campuslostfound.backend
+﻿package com.campuslostfound.backend
 
 import com.campuslostfound.backend.models.ForgotPasswordRequest
 import com.campuslostfound.backend.models.ResetPasswordRequest
@@ -206,9 +206,9 @@ class AuthServicePasswordResetTest {
         override fun emailExists(email: String): Boolean = usersByEmail.containsKey(email)
         override fun phoneExists(phoneNumber: String): Boolean = usersByEmail.values.any { it.phoneNumber == phoneNumber }
         override fun findById(id: Long): UserDto? = usersByEmail.values.firstOrNull { it.userId == id }
-        override fun createUser(fullName: String, email: String, phoneNumber: String, passwordHash: String): UserDto {
+        override fun createUser(fullName: String, email: String, phoneNumber: String, passwordHash: String, role: String): UserDto {
             val id = nextId++
-            val dto = UserDto(id, fullName, email, phoneNumber, Instant.now().toString())
+            val dto = UserDto(id, fullName, email, phoneNumber, Instant.now().toString(), role)
             usersByEmail[email] = dto
             passwordHashByUserId[id] = passwordHash
             return dto

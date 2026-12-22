@@ -1,4 +1,4 @@
-﻿package com.campuslostfound.app.ui.signup
+package com.campuslostfound.app.ui.signup
 
 import android.content.Intent
 import android.graphics.Bitmap
@@ -28,7 +28,7 @@ import com.campuslostfound.app.databinding.ActivitySignUpBinding
 import com.campuslostfound.app.repository.AuthRepository
 import com.campuslostfound.app.repository.SessionRepository
 import com.campuslostfound.app.ui.auth.LoginActivity
-import com.campuslostfound.app.ui.home.HomeActivity
+import com.campuslostfound.app.ui.common.navigateAfterAuthentication
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
@@ -257,7 +257,7 @@ class SignUpActivity : AppCompatActivity() {
         if (fullName.isBlank()) {
             showFieldError(Field.FULL_NAME, getString(R.string.error_full_name_required))
             hasError = true
-        } else if (fullName.length < 3 || !fullName.contains(" ")) {
+        } else if (fullName.length < 3) {
             showFieldError(Field.FULL_NAME, getString(R.string.error_full_name_invalid))
             hasError = true
         }
@@ -306,14 +306,12 @@ class SignUpActivity : AppCompatActivity() {
                 }
                 runCatching {
                     sessionRepository.saveToken(token)
-                    sessionRepository.saveUser(auth.user.fullName, auth.user.email, auth.user.phoneNumber)
+                    sessionRepository.saveUser(auth.user.fullName, auth.user.email, auth.user.phoneNumber, auth.user.role)
                 }
                     .onSuccess {
                         setLoading(false)
                         Toast.makeText(this@SignUpActivity, getString(R.string.signup_success), Toast.LENGTH_LONG).show()
-                        val intent = Intent(this@SignUpActivity, HomeActivity::class.java)
-                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                        startActivity(intent)
+                        navigateAfterAuthentication(this@SignUpActivity, auth.user.role)
                     }
                     .onFailure {
                         setLoading(false)
